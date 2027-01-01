@@ -57,17 +57,122 @@ function refine(w,d,$,make,menu){
  }
  badges(menu.querySelectorAll('[data-section]'))
  menu.setAttribute('aria-label','Tất cả bộ môn')
+ // The native inputs keep ISO dates and 24-hour times for the existing readers.
  const clock=$('#time')
- clock.type='text';clock.maxLength=5;clock.inputMode='numeric';clock.placeholder='HH:MM'
- clock.pattern='([01][0-9]|2[0-3]):[0-5][0-9]'
- clock.title='Nhập giờ từ 00:00 đến 23:59'
  clock.parentNode.firstChild.textContent='Giờ sinh (24 giờ)'
- clock.addEventListener('input',e=>{
-  let v=clock.value.replace(/[^0-9]/g,'').slice(0,4)
-  if(!clock.value.includes(':')&&v.length>2)clock.value=v.slice(0,2)+':'+v.slice(2)
-  if(!clock.validity.valid)e.stopImmediatePropagation()
- },true)
- clock.addEventListener('blur',()=>{if(/^\d:\d\d$/.test(clock.value)){clock.value='0'+clock.value;clock.dispatchEvent(new w.Event('input'))}})
+ const pad=n=>String(n).padStart(2,'0')
+ function wheelPicker(field,trigger,sync){
+  const date=field.type==='date'
+  const parts=field.value.split(date?'-':':').map(Number)
+  const now=new Date()
+  const [year,month,day]=date&&field.value?parts:[now.getFullYear(),now.getMonth()+1,now.getDate()]
+  const dlg=make('dialog','qtPicker')
+  const title=make('h2','',date?'Chọn ngày sinh':'Chọn giờ sinh')
+  const hint=make('div','qtPreview')
+  const grid=make('div','qtDrums')
+  const footer=make('div','qtFoot')
+  const cancel=make('button','','Hủy'),apply=make('button','','Xong')
+  dlg.setAttribute('aria-label',title.textContent)
+  footer.append(cancel,apply);dlg.append(title,hint,grid,footer);d.body.append(dlg)
+  dlg.onclose=()=>{dlg.remove();trigger.focus({preventScroll:true})}
+  cancel.onclick=()=>dlg.close()
+  dlg.onclick=e=>{if(e.target!==dlg)return;const b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dlg.close()}
+  dlg.showModal()
+  const cols=[], step=44
+  function column(name,min,max,start){
+   const group=make('div','qtColumn'),label=make('div','qtUnit',name)
+   const rail=make('div','qtRail')
+   group.append(label,rail);grid.append(group)
+   rail.tabIndex=0;rail.setAttribute('role','spinbutton')
+   rail.setAttribute('aria-label',name)
+   const col={rail,min,max,val:start}
+   cols.push(col)
+   function position(n){
+    col.val=n;rail.scrollTop=(n-min)*step
+   }
+   function render(limit,n){
+    col.max=limit
+    rail.setAttribute('aria-valuemin',min);rail.setAttribute('aria-valuemax',limit)
+    const items=d.createDocumentFragment()
+    for(let i=min;i<=limit;i++){
+     const item=make('div','',pad(i))
+     item.setAttribute('aria-hidden','true');item.dataset.n=i
+     items.append(item)
+    }
+    rail.replaceChildren(items);position(Math.min(limit,n))
+   }
+   col.render=render;render(max,start)
+   col.read=()=>Math.min(col.max,Math.max(min,min+Math.round(rail.scrollTop/step)))
+   rail.onscroll=()=>{if(col.read()!==col.val)refresh()}
+   rail.onclick=e=>{if(e.target.dataset.n){position(+e.target.dataset.n);refresh()}}
+   let digits='',last=0
+   rail.onkeydown=e=>{
+    if(e.key==='Enter'){e.preventDefault();apply.click();return}
+    let n=col.val
+    if(/^[0-9]$/.test(e.key)){
+     digits=(Date.now()-last>1200?'':digits)+e.key;last=Date.now()
+     digits=digits.slice(min>100?-4:-2)
+     if(+digits>=min&&+digits<=col.max)n=+digits
+    }else if(e.key==='Home')n=min
+    else if(e.key==='End')n=col.max
+    else if(['ArrowUp','ArrowDown','PageUp','PageDown'].includes(e.key))
+     n+=({ArrowUp:-1,ArrowDown:1,PageUp:-5,PageDown:5})[e.key]
+    else return
+    e.preventDefault();position(Math.min(col.max,Math.max(min,n)));refresh()
+   }
+  }
+  if(date){
+   column('Ngày',1,31,day);column('Tháng',1,12,month)
+   column('Năm',Math.min(1800,year),Math.max(2399,year),year)
+  }else{
+   column('Giờ',0,23,parts[0]||0);column('Phút',0,59,parts[1]||0)
+  }
+  function refresh(){
+   for(const c of cols)c.val=c.read()
+   if(date){
+    const last=new Date(Date.UTC(cols[2].val,cols[1].val,0)).getUTCDate()
+    if(cols[0].max!==last)cols[0].render(last,cols[0].val)
+   }
+   for(const c of cols){
+    c.rail.setAttribute('aria-valuenow',c.val)
+    const next=c.rail.children[c.val-c.min]
+    if(c.selected!==next){c.selected?.classList.remove('qtPicked');next.classList.add('qtPicked');c.selected=next}
+   }
+   hint.textContent=cols.map(c=>pad(c.val)).join(date?'/':':')
+  }
+  refresh();cols[0].rail.focus({preventScroll:true})
+  apply.onclick=()=>{
+   refresh()
+   const values=cols.map(c=>pad(c.val))
+   field.value=date?values.reverse().join('-'):values.join(':')
+   sync()
+   for(const event of ['input','change'])field.dispatchEvent(new w.Event(event,{bubbles:true}))
+   dlg.close()
+  }
+ }
+ const syncFields=[]
+ for(const id of ['date','time','sdate','stime']){
+  const field=$('#'+id)
+  if(!field)continue
+  const date=field.type==='date',trigger=make('button','qtBirth')
+  const icon=date?'M4 5h16v15H4zM4 10h16M8 3v4m8-4v4':'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2'
+  trigger.innerHTML='<span></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+icon+'"/></svg>'
+  trigger.setAttribute('aria-haspopup','dialog')
+  const sync=()=>{
+   const full=date?field.value.split('-').reverse().join('/'):field.value
+   trigger.firstChild.textContent=date?full.slice(0,6)+full.slice(-2):full
+   trigger.setAttribute('aria-label',(date?'Ngày sinh ':'Giờ sinh ')+full)
+   trigger.title=full;trigger.disabled=field.disabled
+  }
+  trigger.onclick=()=>wheelPicker(field,trigger,sync)
+  field.before(trigger);field.classList.add('qtOriginal');sync()
+  field.addEventListener('input',sync);field.addEventListener('change',sync)
+  syncFields.push(sync);new w.MutationObserver(sync).observe(field,{attributes:true,attributeFilter:['disabled']})
+ }
+ const syncBirth=()=>syncFields.forEach(fn=>fn())
+ $('#fedit').addEventListener('click',syncBirth)
+ $('#f').addEventListener('submit',syncBirth)
+
  const advanced=make('details','uxAdvanced'),zone=$('#bio .tzbox')
  zone.before(advanced);advanced.append(make('summary','','Tọa độ và múi giờ nâng cao'),zone)
  const shortcuts=make('div','uxRow'),log=make('div','uxRow')
@@ -107,9 +212,9 @@ function refine(w,d,$,make,menu){
   return {label:[name,field('date').split('-').reverse().join('/'),field('time'),field('city')].filter(Boolean).join(' · '),z,date:field('date'),time:field('time'),sex:field('sex'),city:field('city')}
  },x=>{
   for(const id of ['date','time','sex','city'])$('#'+id).value=x[id]
-  if(x.z.pl){
+  syncBirth();if(x.z.pl){
    const city=$('#city')
-   if(field('city')===x.city && $('#tzinfo b')?.textContent===x.city && !$('#lat').closest('label').classList.contains('on')){clock.dispatchEvent(new w.Event('input'));$('#date').focus();return}
+   if(field('city')===x.city && $('#tzinfo b')?.textContent===x.city && !$('#lat').closest('label').classList.contains('on')){clock.dispatchEvent(new w.Event('input'));$('#f .qtBirth').focus();return}
    city.value=x.city.split(', ')[0].replace(/^TP[.] /,'');city.dispatchEvent(new w.Event('input',{bubbles:true}))
    let option=all('#sug li[data-i]').find(n=>n.textContent===x.city)
    if(!option){city.value=x.city.split(', ')[0];city.dispatchEvent(new w.Event('input',{bubbles:true}));option=all('#sug li[data-i]').find(n=>n.textContent===x.city)}
@@ -122,7 +227,7 @@ function refine(w,d,$,make,menu){
   else{advanced.open=true;if(!$('#lat').closest('label').classList.contains('on'))$('#manual').click()
    for(const id of ['lat','lon','tz'])$('#'+id).value=x.z[id]
   }
-  clock.dispatchEvent(new w.Event('input',{bubbles:true}));$('#date').focus()
+  clock.dispatchEvent(new w.Event('input',{bubbles:true}));$('#f .qtBirth').focus()
  })))
  log.append(action('Lịch sử trải bài',()=>archive('tarot',()=>{
   const result=$('#taout .tard')
