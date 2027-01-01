@@ -113,7 +113,11 @@
    if(!attached&&d.readyState!=='loading'&&!d.querySelector('#tabs')?.hidden&&d.querySelector('#tabs')){
     attached=true;
     try{
-     studio(frame,error=>{if(error)fail();else {styled=true;checkReady()}},update);
+     studio(frame,error=>{if(error)fail();else {// Resolve the already preloaded typeface before exposing the first layout.
+       const finish=()=>{styled=true;checkReady()};
+       const fonts=d.fonts;
+       if(!fonts||fonts.check('600 16px Montserrat'))finish();
+       else Promise.race([fonts.load('600 16px Montserrat'),new Promise(resolve=>setTimeout(resolve,250))]).then(finish,finish)}},update);
      const brand=d.querySelector('.qtbrand');
      brand.href='./';brand.target='_top';brand.title='Trang chủ';
      d.addEventListener('click',homeClick);
@@ -136,7 +140,7 @@
 
   const limit=setTimeout(()=>{clearInterval(timer);fail()},30000);
   if(!frame.isConnected){
-   frame.src='engine.html?v=p16'+(hash()||'#la-so');
+   frame.src='engine.html?v=p17'+(hash()||'#la-so');
    document.body.append(frame);
   }else checkReady();
  }

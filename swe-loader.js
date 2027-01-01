@@ -25,7 +25,7 @@ api.init=async function(onStatus){
       return response.arrayBuffer()
     };
     const [{default:S},buf,module]=await (window.test2SwissAssets || Promise.all([
-      import(new URL("swisseph.js",base).href),binary('ephemeris.bin'),binary('swisseph.wasm').then(bytes=>WebAssembly.compile(bytes))
+      import(new URL("swisseph.js",base).href),window.readEphemeris?.() || binary('ephemeris.bin'),binary('swisseph.wasm').then(bytes=>WebAssembly.compile(bytes))
     ]));
     if(buf.byteLength!==2151204)throw Error('Incomplete Swiss data');
     M=await S({instantiateWasm:(imports,receive)=>receive(new WebAssembly.Instance(module,imports)),locateFile:f=>new URL(f,base).href,print:()=>{},printErr:()=>{},getPreloadedPackage:()=>buf});

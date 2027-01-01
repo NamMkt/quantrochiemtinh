@@ -30,10 +30,27 @@ if(window===window.top)window.addEventListener('pageshow',event=>{
 
 const initialSection=({'tu-vi':'tv','bat-tu':'bt','human-design':'hd','kinh-dich':'kd','than-so-hoc':'nu','tarot':'ta'})[location.hash.slice(1)]||'out';
 document.documentElement.dataset.tool=initialSection;
+// Size the embedded tool only once, with its final header and tab controls.
+if(window!==parent)document.documentElement.classList.add('embedded-tool');
 if(window!==parent&&initialSection==='out'){
   document.documentElement.classList.add('preparing-natal');
   document.documentElement.classList.add('preparing-home');
 }
+// Use the exact Swiss package on every device. Older browsers keep the raw path.
+window.readEphemeris=async function(){
+ if(typeof DecompressionStream==='function' && crypto.subtle){
+  try{
+   const response=await fetch('ephemeris-1aac44b2ea3d.bin',{cache:'force-cache'});
+   if(!response.ok)throw Error('ephemeris');
+   const bytes=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+   const digest=await crypto.subtle.digest('SHA-256',bytes);
+   if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')==='1aac44b2ea3dfe668a063ed29dada99a7a96d8fa22fdce626cdf9e270b084ed0')return bytes;
+  }catch{}
+ }
+ const response=await fetch('ephemeris.bin');
+ if(!response.ok)throw Error('ephemeris.bin');
+ return response.arrayBuffer()
+};
 if(initialSection==='out'||initialSection==='hd'){
  const binary=async url=>{
   const res=await fetch(url);
@@ -41,7 +58,7 @@ if(initialSection==='out'||initialSection==='hd'){
   return res.arrayBuffer()
  };
  window.test2SwissAssets=Promise.all([
-   import('./swisseph.js'),binary('ephemeris.bin'),binary('swisseph.wasm').then(bytes=>WebAssembly.compile(bytes))
+   import('./swisseph.js'),window.readEphemeris(),binary('swisseph.wasm').then(bytes=>WebAssembly.compile(bytes))
  ]);
  // The engine reports failures once the form is ready.
  window.test2SwissAssets.catch(()=>{});
@@ -53,7 +70,7 @@ if(initialSection==='out'||initialSection==='hd'){
 <link rel="preload" as="script" href="core.js">
 <link rel="preload" as="script" href="interp.js">
 <link rel="preload" as="script" href="place.js">
-<link rel="preload" as="script" href="swe-loader.js?v=2">
+<link rel="preload" as="script" href="swe-loader.js?v=3">
 <link rel="preload" as="script" href="vanhan.js">
 <link rel="preload" as="script" href="batu.js">
 <link rel="preload" as="script" href="tuvi.js">
@@ -113,7 +130,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);o
 <link data-tool-css rel="stylesheet" href="pearl.css?v=p6">
 <link data-tool-css rel="stylesheet" href="jade.css?v=p6">
 <link data-tool-css rel="stylesheet" href="toolbar.css?v=p2">
-<link data-tool-css rel="stylesheet" href="facets.css?v=p6"><style>html.preparing-home main,html.preparing-home header.mast,html.preparing-natal #out{display:none!important}</style><style>.glassAction{display:inline-flex;align-items:center;justify-content:center;gap:9px;box-sizing:border-box;min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 26%,transparent);background:linear-gradient(155deg,#fff3,transparent 53%,#fff1),color-mix(in srgb,currentColor 6%,transparent);box-shadow:inset 0 1px 1px #ffffff5c,inset 0 -2px 4px #3120170d,0 4px 12px #27140410;backdrop-filter:blur(14px) saturate(130%);font-size:14px;font-weight:600;line-height:1.4;text-decoration:none!important;vertical-align:middle}.glassAction:hover{border-color:currentColor;box-shadow:inset 0 1px 3px #ffffff70,0 4px 14px #27140422}.glassAction:focus-visible{outline:2px solid currentColor;outline-offset:4px}.glassAction:active{transform:scale(.98)}html body #out table.hrt td.hn .vi2{font-size:.92rem!important;line-height:1.4!important;font-weight:600;color:inherit!important} .card .note.rulerNote{display:block;margin:10px 0 16px;padding:10px 14px;border-inline-start:2px solid var(--acc);background:color-mix(in srgb,currentColor 5%,transparent);border-radius:0 12px 12px 0;color:inherit;font-size:0.92rem;line-height:1.65;opacity:1}</style><style>html.glass-shell.sky-page body main #out .card{backdrop-filter:none}
+<link data-tool-css rel="stylesheet" href="facets.css?v=p6"><style>
+html.embedded-tool:not(.glass-shell) body {visibility:hidden}
+html.embedded-tool:not(.glass-shell) {overflow-y:scroll}
+html.embedded-tool:not(.glass-shell) main:not(.tabbed) {display:none}
+html.preparing-home main,html.preparing-home header.mast,html.preparing-natal #out{display:none!important}</style><style>.glassAction{display:inline-flex;align-items:center;justify-content:center;gap:9px;box-sizing:border-box;min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 26%,transparent);background:linear-gradient(155deg,#fff3,transparent 53%,#fff1),color-mix(in srgb,currentColor 6%,transparent);box-shadow:inset 0 1px 1px #ffffff5c,inset 0 -2px 4px #3120170d,0 4px 12px #27140410;backdrop-filter:blur(14px) saturate(130%);font-size:14px;font-weight:600;line-height:1.4;text-decoration:none!important;vertical-align:middle}.glassAction:hover{border-color:currentColor;box-shadow:inset 0 1px 3px #ffffff70,0 4px 14px #27140422}.glassAction:focus-visible{outline:2px solid currentColor;outline-offset:4px}.glassAction:active{transform:scale(.98)}html body #out table.hrt td.hn .vi2{font-size:.92rem!important;line-height:1.4!important;font-weight:600;color:inherit!important} .card .note.rulerNote{display:block;margin:10px 0 16px;padding:10px 14px;border-inline-start:2px solid var(--acc);background:color-mix(in srgb,currentColor 5%,transparent);border-radius:0 12px 12px 0;color:inherit;font-size:0.92rem;line-height:1.65;opacity:1}</style><style>html.glass-shell.sky-page body main #out .card{backdrop-filter:none}
 @media(min-width:931px) and (prefers-reduced-motion:no-preference){
  html.glass-shell[data-look] body .mast .mtop{transition:translate .22s ease-out}
  html.glass-shell[data-look].readingDown body .mast .mtop{top:12px;translate:0 -130px}
@@ -2378,7 +2399,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 <script src="interp.js"></script>
 <script src="place.js"></script>
 
-<script src="swe-loader.js?v=2"></script>
+<script src="swe-loader.js?v=3"></script>
 
 <script src="vanhan.js"></script>
 <script src="batu.js"></script>
@@ -4254,7 +4275,7 @@ ${tvMode==='ct'?`<p class="tvhoa">${r.hoa.map(h=>`<span><b class="tvh${h.hoa==='
     if(key!==tvAnimKey){tvAnimKey=key;const g=out.querySelector('.tvg');
       if(g&&!mReduce()&&!coveredEntrance('tu-vi')){for(let k=0;k<12;k++){const c=out.querySelector(`.tvc[data-tvb="${(r.menh+k)%12}"]`);if(c)c.style.setProperty('--i',k);}
         g.classList.add('tvanim');clearTimeout(tvAnimT);tvAnimT=setTimeout(()=>g.classList.remove('tvanim'),1900);}}}catch(err){}
-  if(!window.ResizeObserver||matchMedia("(max-width:930px)").matches)tvFitDo();
+  tvFitDo();
   tvMark(tvPick==null?r.menh:tvPick);try{tvVh();}catch(err){}try{tvDv();}catch(err){}try{tvNv();}catch(err){}try{tvHop();}catch(err){}
 }
 // ===== Biểu đồ vận hạn Tử Vi =====
@@ -4435,7 +4456,13 @@ document.addEventListener('click',e=>{if(e.target&&e.target.id==='tvhgo'){const 
 $('tvout').addEventListener('click',e=>{const c=e.target.closest('[data-tvb]');if(!c)return;tvPick=+c.dataset.tvb;tvMark(tvPick);});
 $('tvout').addEventListener('click',e=>{const b=e.target.closest('[data-tvz]');if(!b)return;tvFit=b.dataset.tvz==='1';try{window.qtVisit.setItem('bds-tuvi-fit',tvFit?'1':'0');}catch(err){}tvFitDo();
   if(!tvFit){const w=$('tvout').querySelector('.tvw'),c=w.querySelector('.tvc.on');if(c)w.scrollLeft=c.offsetLeft-w.querySelector('.tvg').offsetLeft-(w.clientWidth-c.offsetWidth)/2;}});
-try{let lw=0;new ResizeObserver(()=>{const n=$('tvout').clientWidth;if(n!==lw){lw=n;tvFitDo();}}).observe($('tvout'));}catch(err){addEventListener('resize',tvFitDo);}
+try{let lw=0,fitFrame=0;new ResizeObserver(()=>{
+ const n=$('tvout').clientWidth;
+ if(n===lw)return;
+ lw=n;
+ cancelAnimationFrame(fitFrame);
+ if(n)fitFrame=requestAnimationFrame(tvFitDo);
+}).observe($('tvout'));}catch(err){addEventListener('resize',tvFitDo);}
 $('tvout').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target.closest('[data-tvb]');if(!c)return;e.preventDefault();tvPick=+c.dataset.tvb;tvMark(tvPick);});
 TVK.forEach(k=>$(k).addEventListener('change',()=>{tvSave();tvPick=null;tvRun();}));
 (function(){const s=$('tvluu'),b=$('tvluut');if(!s||!b)return;const sync=()=>b.setAttribute('aria-checked',s.value!=='0'?'true':'false');b.addEventListener('click',()=>{s.value=s.value==='0'?'1':'0';sync();s.dispatchEvent(new Event('change',{bubbles:true}));});s.addEventListener('change',sync);sync();})();
@@ -4473,7 +4500,14 @@ function btChart(d,dm,dv,nx,kc){
   const ty=btNamNay(),bands=dv.list.filter(v=>v.nam<y0+N).map((v,i)=>({a:Math.max(v.nam,y0),b:Math.min(v.nam+10,y0+N-1),n:v.name,s:`${btTuoiMu(d,v.nam)}–${btTuoiMu(d,v.nam)+9}`,nut:` data-btv="${i}" role="button" tabindex="0" aria-label="${esc(v.name)}"`}));
   pts.forEach(p=>p.t=`${p.y} (${p.ln.name}), ${btTuoiMu(d,p.y)} ${T('tuổi mụ')}`);
   const o={pts,bands,on:kc,nay:ty,sel:nx,tren:T('Mở'),duoi:T('Lắng'),nhan:T('Biểu đồ lên xuống theo năm')},moi=btMoi?' moi':'';if($('btout').clientWidth)btMoi=false;
-  queueMicrotask(()=>window.VanHan.gan($('btvc'),o));
+  // Draw the below-fold SVG after the initial cards. Never attach a stale chart.
+  queueMicrotask(()=>{
+    const chart=$('btvc');
+    if(!chart)return;
+    const draw=()=>{if(chart.isConnected)window.VanHan.gan(chart,o)};
+    if(!moi||!window.requestIdleCallback||chart.getBoundingClientRect().top<innerHeight)return draw();
+    requestIdleCallback(draw,{timeout:350});
+  });
   const last=y0+N-1,anchor=Math.min(last,Math.max(y0,nx));
   const steps=`<div class="vhy" style="justify-content:center;display:flex;align-items:center;gap:12px;margin-top:10px">
     <button type="button" class="yrb" data-bt-year="${anchor-1}" aria-label="Năm trước" ${anchor<=y0?'disabled':''}>−</button>
@@ -5573,6 +5607,11 @@ const engVe=()=>{$('eng').textContent=engChu();};
 
 const bootTab=tabFromHash()||MM_PAGE||'out';
 if(needsSwiss(bootTab)&&S)startSwiss().then(()=>$('f').requestSubmit());
+else if(bootTab==='bt'){
+ // Yield between script initialization and the first four-pillar layout.
+ const boot=()=>{if(!shown)$('f').requestSubmit()};
+ if(window.scheduler?.yield)scheduler.yield().then(boot);else setTimeout(boot,0);
+}
 else $('f').requestSubmit();
 // ===== Đổi ngôn ngữ: lập lại mọi phần bằng chữ mới, giữ nguyên dữ liệu và lựa chọn =====
 // nút − / + cho ô năm xem
