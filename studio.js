@@ -233,7 +233,7 @@ let pending=0,observed
  const revealMenu=()=>{lastY=Math.max(0,w.scrollY);r.classList.remove('readingDown')};
  w.addEventListener('scroll',()=>{
   const y=Math.max(0,w.scrollY);
-  if((w.innerWidth<=930&&r.classList.contains('sky-page'))||!r.classList.contains('glass-shell')||y<36||r.classList.contains('tvReading'))return revealMenu();
+  if(w.innerWidth<=930||!r.classList.contains('glass-shell')||y<36||r.classList.contains('tvReading'))return revealMenu();
   if(d.querySelector('dialog[open]'))return;
   const delta=y-lastY;
   if(delta>=10||delta<=-9){

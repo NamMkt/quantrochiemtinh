@@ -87,7 +87,7 @@ if(document.documentElement.classList.contains('direct-tool')){
  tool.id='workspace';tool.dataset.tarotMode='fresh';
  tool.inert=true;tool.setAttribute('aria-hidden','true');
  tool.allow='clipboard-write; fullscreen';
- tool.src='engine.html?v=b3'+location.hash;
+ tool.src='engine.html?v=b4'+location.hash;
  document.body.append(tool);
 }
 </script>
@@ -155,10 +155,10 @@ try{paint((window.qtVisit.getItem('test2-dark')??(matchMedia('(prefers-color-sch
 theme.onclick=()=>{const dark=!document.body.classList.contains('night');paint(dark);try{window.qtVisit.setItem('test2-dark',dark?'yes':'no')}catch{}};
 </script>
 <div id="progress" hidden role="status"></div>
-<script src="refine.js?v=b2"></script><script src="studio.js?v=b2"></script>
+<script src="refine.js?v=b2"></script><script src="studio.js?v=b4"></script>
 
 <script src="motion/intro.js?v=20"></script>
-<script src="navigation.js?v=b3"></script><script src="orbit.js?v=5"></script>
+<script src="navigation.js?v=b4"></script><script src="orbit.js?v=5"></script>
 <script defer src="reveal.js?v=3"></script>
 </body></html>
 
