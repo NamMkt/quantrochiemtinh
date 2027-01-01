@@ -187,3 +187,29 @@ html.sky-page #f .astroClockHelp,html[data-tool=tv] #f .tvClockHelp{display:bloc
  display:grid!important;position:fixed!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;pointer-events:auto!important;z-index:550!important;translate:none!important
  }
 }
+
+/* Official gradient palettes */
+html body.home-view.night{--qt-a:#19101b;--qt-m:#602637;--qt-z:#aa6540;--qt-card:#11101a99}
+html body.home-view:not(.night){--qt-a:#fcf3e1;--qt-m:#eac1b1;--qt-z:#dda68c;--qt-card:#ffffffba}
+html.glass-shell[data-tool=out][data-look=toi] body{--qt-a:#120f22;--qt-m:#4d2440;--qt-z:#9e4b49;--qt-card:#11101a99}
+html.glass-shell[data-tool=out][data-look=sang] body{--qt-a:#fcf2e2;--qt-m:#e4c0d0;--qt-z:#c4a2d0;--qt-card:#ffffffba}
+html.glass-shell[data-tool=tv][data-look=toi] body{--qt-a:#210b11;--qt-m:#77212a;--qt-z:#b07a32;--qt-card:#11101a99}
+html.glass-shell[data-tool=tv][data-look=sang] body{--qt-a:#fff2d6;--qt-m:#efb696;--qt-z:#d98474;--qt-card:#ffffffba}
+html.glass-shell[data-tool=bt][data-look=toi] body{--qt-a:#041b1a;--qt-m:#07504a;--qt-z:#97834b;--qt-card:#11101a99}
+html.glass-shell[data-tool=bt][data-look=sang] body{--qt-a:#fff6dc;--qt-m:#a6d7be;--qt-z:#6dbbb0;--qt-card:#ffffffba}
+html.glass-shell[data-tool=ta][data-look=toi] body{--qt-a:#160b27;--qt-m:#57285a;--qt-z:#ae566a;--qt-card:#11101a99}
+html.glass-shell[data-tool=ta][data-look=sang] body{--qt-a:#fff1e7;--qt-m:#e6bfdc;--qt-z:#b395d6;--qt-card:#ffffffba}
+html.glass-shell[data-tool=nu][data-look=toi] body{--qt-a:#211017;--qt-m:#713831;--qt-z:#cc8248;--qt-card:#11101a99}
+html.glass-shell[data-tool=nu][data-look=sang] body{--qt-a:#fff5e2;--qt-m:#f0c6a8;--qt-z:#d98e81;--qt-card:#ffffffba}
+html.glass-shell[data-tool=hd][data-look=toi] body{--qt-a:#090e28;--qt-m:#243d78;--qt-z:#19859c;--qt-card:#11101a99}
+html.glass-shell[data-tool=hd][data-look=sang] body{--qt-a:#f4f6ff;--qt-m:#b9d4f1;--qt-z:#87cbd6;--qt-card:#ffffffba}
+html.glass-shell[data-tool=kd][data-look=toi] body{--qt-a:#041917;--qt-m:#10473c;--qt-z:#947539;--qt-card:#11101a99}
+html.glass-shell[data-tool=kd][data-look=sang] body{--qt-a:#fcf5db;--qt-m:#b5d7be;--qt-z:#87b9a0;--qt-card:#ffffffba}
+
+html:root:root:root:is(.glass-shell[data-tool][data-look],:has(body.home-view)) body{
+ background:radial-gradient(ellipse at 98% 12%,color-mix(in srgb,var(--qt-z) 60%,transparent),transparent 56%),radial-gradient(ellipse at 4% 85%,color-mix(in srgb,var(--qt-m) 80%,transparent),transparent 65%),linear-gradient(135deg,var(--qt-a) 6%,var(--qt-m) 55%,var(--qt-a)) fixed!important}
+html:root:root:root:is(.glass-shell,:has(body.home-view)) body :is(main,main>section:not(.hero),main>footer){background:transparent!important}
+html:root:root:root body.home-view .hero.orbital{background:linear-gradient(0deg,color-mix(in srgb,var(--qt-m) 20%,transparent),transparent 35%),radial-gradient(ellipse at 73% 45%,color-mix(in srgb,var(--qt-z) 50%,transparent),transparent 70%)!important}
+html:root:root:root.glass-shell body main :is(.card,.hdc2,.nuCard){background:linear-gradient(135deg,var(--qt-card),color-mix(in srgb,var(--qt-a) 53%,transparent))!important}
+html:root:root:root:is(.glass-shell[data-tool][data-look],:has(body.home-view)) body{background-attachment:fixed!important}
+body.home-view .orbit-stage video{mask-image:radial-gradient(ellipse closest-side,#000 79%,transparent 100%)!important}
