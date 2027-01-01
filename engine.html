@@ -5606,7 +5606,12 @@ function engChu(){
 const engVe=()=>{$('eng').textContent=engChu();};
 
 const bootTab=tabFromHash()||MM_PAGE||'out';
-if(needsSwiss(bootTab)&&S)startSwiss().then(()=>$('f').requestSubmit());
+if(needsSwiss(bootTab)&&S)startSwiss().then(async()=>{
+ // Split WASM setup and initial chart work across browser tasks.
+ if(window.scheduler?.yield)await scheduler.yield();
+ else await new Promise(resolve=>setTimeout(resolve,0));
+ if(!shown)$('f').requestSubmit()
+});
 else if(bootTab==='bt'){
  // Yield between script initialization and the first four-pillar layout.
  const boot=()=>{if(!shown)$('f').requestSubmit()};
