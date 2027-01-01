@@ -1,0 +1,189 @@
+/* Test 2 · only the western astrology workspace */
+html.glass-shell[data-look][data-series]{
+ --bg:#f6ece1;--paper:246,236,225;--ink:#31160f;--mut:#654239;--acc:#771e26;--on-acc:#fff9ec;
+ --card:#f9f2e8;--tint:#f6e4d4;--line:#cfb39d;--rule:#886044;
+ --metal:#793e13;--rim:#fffcf3;--shine:#fff9eb;--veil:#f9f5eabd;
+ --glass:linear-gradient(120deg,#ffffff82,transparent 26% 72%,#ffdaaf38),#fff5e9c9;
+ --lens:inset 0 1px 2px #fff,inset 0 -2px 5px #fff9ea,inset 2px 0 9px #d49d6675,0 0 0 1px #a2643c50,0 5px 14px #7f38152b;
+ --active:linear-gradient(#a44947 0%,#801d25 48%,#610e17 90%,#a33c39);
+ --disc:#fff5e9;--shade:#c18455;--glint:#fff;--art:.74;
+ --edge:max(4vw,calc(50vw - 680px))
+}
+html.glass-shell[data-look=toi][data-series]{
+ --bg:#100b0d;--paper:16,11,13;--ink:#fff7e8;--mut:#e5d0be;--acc:#ffda9e;--on-acc:#27160b;
+ --card:#211617;--tint:#392323;--line:#785b4a;--rule:#cdac88;--metal:#ffda92;
+ --rim:#f3c197c4;--shine:#ffcf93;--veil:#291b18d9;
+ --glass:linear-gradient(120deg,#ffdea31a,transparent 28% 76%,#bd652416),#1c1010d9;
+ --lens:inset 0 1px 1px #ffe2bc76,inset 1px 0 7px #ffc3843d,inset 0 -3px 6px #c7804e3b,0 0 0 1px #210f09,0 6px 22px #08030561;
+ --active:linear-gradient(#fff0d6,#f2cb98 48%,#ddab72 90%,#ffeac9);
+ --disc:#1c1212;--shade:#824628;--glint:#ffe8ca;--art:.5
+}
+html.sky-page[data-look] body{
+ background:radial-gradient(ellipse 62% 610px at 31% 450px,#db874319,transparent),var(--bg);
+ color:var(--ink)
+}
+html.sky-page body header.mast{
+ isolation:isolate;background:var(--bg);padding:clamp(100px,8vw,124px) 0 32px;min-height:clamp(260px,21vw,350px)
+}
+html.sky-page body header.mast .serviceArt{
+ display:block;position:absolute;pointer-events:none;z-index:-1;right:0;
+ width:min(54vw,clamp(482px,37vw,690px));height:min(27vw,clamp(241px,18.5vw,345px));top:calc(50% + 32px);transform:translateY(-50%);background:url(saturn.webp) center top/100% 201% no-repeat;
+ mask-image:linear-gradient(90deg,transparent,#000 32%),linear-gradient(transparent 12%,#000 28% 72%,transparent 88%);mask-composite:intersect
+}
+html.sky-page[data-look=toi] body header.mast .serviceArt{background-position:center bottom}
+html.sky-page body header.mast .serviceArt span{display:none}
+html.glass-shell.sky-page body header.mast .sinh{align-items:flex-start;flex-direction:column;gap:10px;width:55%;padding-top:10px}
+
+html.glass-shell body .mast .mtop,html.glass-shell body #tabs #tsub:not([hidden]),html.glass-shell body main :is(.card,#bio),html.glass-shell body #fedit{
+ background:var(--glass);border:1px solid var(--rim);box-shadow:var(--lens);
+ backdrop-filter:blur(19px) saturate(135%);border-radius:24px;color:var(--ink)
+}
+html.glass-shell body .mast .mtop{
+ position:fixed;inset:12px max(2.6vw,calc(50vw - 710px)) auto;
+ height:clamp(54px,4.55vw,68px);min-height:0;z-index:540;border-radius:80px;
+ padding:0 clamp(14px,2.1vw,36px);gap:8px
+}
+html.glass-shell body .mast .qtbrand{color:var(--ink);font-size:clamp(17px,1.78vw,27px)}
+.glass-shell .qtbrand svg{stroke:var(--metal)}
+.glass-shell .qtbrand svg path[fill]{fill:var(--metal)}
+html.glass-shell body .mast :is(#cdnut,.look button){color:var(--metal)}
+html.glass-shell body .mast .mrow{padding:7px var(--edge) 0}
+html.glass-shell body .mast h1{color:var(--ink);font-size:clamp(39px,4vw,64px);letter-spacing:-.045em}
+.glass-shell .mast h1:after{display:none}
+html.glass-shell body .mast .sinh{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;padding:3px var(--edge) 0}
+html.glass-shell body .mast #example-note{display:none}
+.glass-shell #fsum{display:none!important}
+html:not(.glass-shell) .birth-line{display:none}
+.glass-shell .birth-line{font:550 clamp(15px,1.35vw,22px)/1.5 var(--sans);flex:1;white-space:pre-line;overflow-wrap:anywhere;margin:0;color:var(--ink)}
+html.glass-shell body #fedit{border-radius:32px;min-height:40px;background-color:var(--veil);flex:none}
+html.sky-page body main{width:92%;max-width:1360px;padding-top:0;gap:14px;position:relative;isolation:isolate}
+html.sky-page body main:before{content:"";position:absolute;z-index:-1;top:0;left:50%;width:100vw;height:min(1040px,78vw);transform:translateX(-50%);background:url(silk.svg) center/100% 100% no-repeat;opacity:var(--art);pointer-events:none}
+html.sky-page body #tabs #tsub:not([hidden]){padding:4px;gap:3px;border-radius:100px;align-items:center}
+html.glass-shell body #tabs #tsub button,html.glass-shell body .studio-nav :is(button,a){
+ background:none;color:var(--ink);border:1px solid transparent;border-radius:40px;box-shadow:none;
+ font:550 clamp(14px,1.25vw,20px)/1.35 var(--sans);min-height:40px;transition:background-color .18s,box-shadow .18s
+}
+html.sky-page body #tabs #tsub button[aria-pressed=true]{
+ background:var(--active);color:var(--on-acc);font-weight:750;border-color:var(--rim);box-shadow:var(--lens)
+}
+html.glass-shell body .studio-nav{gap:clamp(2px,.48vw,12px)}
+html.glass-shell body .studio-nav :is(button,a){font-size:clamp(13px,1.14vw,18px);padding:0 clamp(7px,1vw,18px)}
+html.glass-shell body .studio-nav .chosen,html.glass-shell body .studio-nav :is(button,a):hover,html.glass-shell body #tabs #tsub button[aria-pressed=false]:hover{
+ box-shadow:var(--lens);border-color:var(--rim);background:linear-gradient(110deg,#e2a35d45,#efb66029);font-weight:650
+}
+html.sky-page body main #ast summary{font-size:13px;min-height:32px}
+html.sky-page body main #out>.aibtn button{border-radius:25px;min-height:34px;border:1px solid var(--line);background:var(--glass)}
+html.sky-page body main #out>.aibtn{margin-bottom:4px}
+html.sky-page body main .card :is(h2,h3){color:var(--ink)}
+html.sky-page body main #out .grid2>.card:first-child{
+ display:flex;flex-direction:column;background:none;box-shadow:none;border:0;padding:0;backdrop-filter:none;justify-content:flex-start;align-items:stretch
+}
+html.sky-page body main #out .grid2>.card:first-child #wheel{order:-1;margin:0 auto 14px}
+html.sky-page body main #out .grid2>.stack>.card:first-child h2{font-size:clamp(24px,2.2vw,36px);margin-bottom:12px}
+.sky-page #out .grid2 .g,.sky-page #out .grid2 .hn{color:var(--metal)}
+.sky-page #out .grid2 th{background:color-mix(in srgb,var(--ink) 5%,transparent);padding:8px 3px}
+.sky-page #out .grid2 tr:hover{background:var(--tint)}
+html.sky-page body #out .big .chip{background:var(--glass);box-shadow:var(--lens);border-radius:16px}
+.sky-page main .crystal:before{
+ --mx-c6:var(--disc);
+ background:radial-gradient(circle closest-side,transparent 93.7%,var(--rim) 94%,#0003 94.5%,transparent 95%,#fffb 95.6%,#6b342981 96.2%,transparent 97.2%,#fff9 98%,#a6734e81 99%,var(--rim) 99.6%,transparent 100%),
+ radial-gradient(circle closest-side,var(--disc) 93%,transparent 94%),
+ conic-gradient(from 12deg,var(--shade),var(--glint) 5%,#ab6633 7%,#fff5cd 10%,#834521 16%,#fff 20%,#e0b8a1 21%,var(--shade) 28%,white 31%,#edb87d 34%,#583f36 39%,var(--glint) 46%,#885135 51%,#fff 55%,#835831 62%,#fae5c4 68%,#fff 71%,#9d6346 74%,#503124 77%,#ffe4c2 81%,white 86%,#87654b 91%,var(--shade));
+ mask-image:radial-gradient(circle closest-side,black 99.65%,transparent 100%);
+}
+.sky-page main svg.wh circle[fill="var(--card)"]{fill:var(--disc)}
+.sky-page main svg.wh line[stroke="var(--line)"]{stroke:var(--rule)}
+.sky-page main svg.wh text{font-weight:600}
+.sky-page main svg.wh:not(#wheel){mask:none;background:radial-gradient(ellipse 45% 49% at 50% 51%,var(--disc) 97%,var(--shine) 98%,transparent 100%)}
+
+/* Only the decoration is masked. The SVG labels and hit targets stay outside the rim. */
+.sky-page main .crystal{position:relative;order:-1;isolation:isolate;margin-bottom:12px;filter:drop-shadow(0 7px 13px #7e3a1926)}
+.sky-page main .crystal:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+html.sky-page body main #out .grid2>.card:first-child .crystal #wheel{margin:0}
+@media(min-width:1000px){
+ html.sky-page body main #out .grid2{grid-template-columns:minmax(0,1.24fr) minmax(415px,1fr)!important;gap:22px}
+ html.sky-page body main #out .grid2>.stack>.card:first-child{align-self:start}
+ html.sky-page body main #out .grid2>.stack>.card:first-child td{padding-block:clamp(4px,.4vw,8px)}
+}
+@media(max-width:999px){
+ html.sky-page body main #out .grid2{grid-template-columns:minmax(0,1fr)!important}
+ html.sky-page body main #out .grid2>.stack>.card:first-child td{padding-block:8px}
+}
+@media(min-width:931px) and (max-width:1090px){
+ html.glass-shell body .mast .mtop{padding-inline:12px;inset-inline:1.5vw}
+ html.glass-shell body .studio-nav :is(button,a){padding-inline:6px}
+}
+@media(max-width:930px){
+ html.glass-shell body .mast .studio-nav{
+  position:fixed;inset:auto 3vw calc(10px + env(safe-area-inset-bottom));border-radius:26px;gap:0;
+  background:var(--glass);border:1px solid var(--rim);box-shadow:var(--lens);height:auto;padding:4px;backdrop-filter:blur(20px);z-index:550
+ }
+ html.glass-shell body .mast .mtop{backdrop-filter:none;background-color:var(--card);inset:10px 3vw auto;height:50px}
+ html.glass-shell body .mast .studio-nav :is(button,a){display:flex;flex-direction:column;width:20%;min-height:52px;justify-content:center;gap:4px;padding:3px 0;font-size:clamp(10px,2.6vw,13px);border-radius:20px}
+ html.glass-shell body .mast .studio-nav [data-section=bt]{display:none}
+ html.glass-shell body .mast .studio-nav .chosen{background:var(--active);color:var(--on-acc)}
+ html.glass-shell body .mast .studio-nav svg{height:21px;width:21px}
+ html.sky-page body main{padding-bottom:calc(100px + env(safe-area-inset-bottom));width:94%}
+ html.sky-page body #tabs #tsub:not([hidden]){display:flex;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;scroll-snap-type:x proximity}
+ html.sky-page body #tabs #tsub button{flex:1 0 auto;scroll-snap-align:center;min-height:36px;padding:0 12px;font-size:14px}
+ html.glass-shell body .mast h1{font-size:clamp(30px,6.7vw,41px)}
+
+ html.glass-shell body .mast .mrow{padding:12px 4% 0}
+ html.glass-shell body .mast .sinh{padding:5px 4% 0;gap:4px;align-items:end;justify-content:flex-start}
+ .glass-shell .birth-line{flex:0 1 auto;font-size:14px;max-width:76%;text-shadow:0 0 6px var(--bg),0 0 4px var(--bg)}
+ html.glass-shell body #fedit{padding:0;width:36px;min-height:36px}
+ html.glass-shell body #fedit span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ html.glass-shell body #fedit svg{width:17px;height:17px;margin:0}
+ html.sky-page body main:before{height:138vw}
+ html.sky-page body main .card{border-radius:20px}
+}
+@media(max-width:600px){
+ html.glass-shell body .mast .mtop{padding:0 9px}
+ html.glass-shell body .mast .qtbrand{font-size:clamp(14px,4.1vw,19px);gap:5px}
+ html.glass-shell body .mast :is(.look button,#cdnut){min-width:33px;width:33px}
+ html.sky-page body #tabs #tsub button{font-size:13px;padding:0 9px}
+ html.sky-page body main #out .grid2>.stack>.card:first-child :is(table,button.pl){font-size:13px}
+ html.sky-page body main #out .grid2>.stack>.card:first-child .vi2{font-size:12px}
+ html.sky-page body main #out .grid2>.stack>.card:first-child{padding:12px}
+ html.sky-page body main #out .grid2>.stack>.card:first-child .hn{font-size:15px}
+ html.sky-page body main #ast summary{font-size:12px}
+}
+@media print{html.sky-page body .mast .mtop,html.sky-page body main:before{display:none}}
+
+/* Match both theme layouts without modifying the engine's SVG. */
+html.sky-page body main #out{background:none;border:0;padding:0;box-shadow:none}
+html.sky-page body main{padding-inline:0;overflow:visible}
+html.sky-page body{overflow-x:clip}
+html.sky-page body main #out .amsw[aria-checked=true]{background:var(--metal);border-color:var(--metal)}
+html.sky-page body main #out .amsw[aria-checked=true] i{background:var(--bg)}
+html.sky-page body main #out .grid2>.stack>.card:first-child{border:1px solid var(--rim);padding-top:18px}
+html.sky-page body main #out .grid2>.stack>.card:first-child h2{line-height:1.2}
+html.sky-page body main #out .grid2>.card:first-child .crystal{width:106%;margin-inline:-3%;align-self:center}
+html.sky-page body main #out .grid2>.card:first-child .crystal #wheel{max-width:none}
+html.sky-page body main #out>.aibtn{float:none;margin:0 0 10px;position:static}
+html.sky-page body main:has(#ast:not([open])) #out>.aibtn{float:right;margin:-47px 0 0;position:relative}
+html.sky-page body main #ast:not([open]) summary{max-width:calc(100% - 160px);min-height:34px}
+html.sky-page body main #out>.aibtn button{color:var(--ink);white-space:nowrap}
+html.sky-page body main #out>.stack{clear:both}
+html.glass-shell body .mast .birth-line{font-weight:600}
+@media(max-width:630px){
+ html.sky-page body main #ast:not([open]) summary small{display:none}
+ html.sky-page body main #out>.aibtn button{font-size:12px;padding-inline:12px}
+ html.sky-page body main #out .grid2>.card:first-child .crystal{width:108%;margin-inline:-4%}
+ html.sky-page body main #out .grid2>.card:first-child .hint{font-size:13px}
+ html.glass-shell body .mast .sinh{padding-left:4%;padding-right:1%}
+}
+@media(min-width:931px){
+ html.glass-shell body .studio-nav .chosen{box-shadow:var(--lens),inset 0 -3px 8px #ffbd6575,0 0 12px #e5934447}
+}
+@media(min-width:525px) and (max-width:930px){
+
+}
+.sky-page #wheel text{paint-order:stroke fill;stroke:var(--disc);stroke-width:1.6px;stroke-linejoin:round}
+
+
+@media(max-width:700px){
+ html.glass-shell.sky-page[data-tool][data-look] body header.mast{padding:calc(48px + min(40vw,214px)) 0 10px;min-height:0;clip-path:none}
+ html.glass-shell.sky-page body header.mast .serviceArt{width:min(100%,535px);top:calc(48px + min(20vw,107px));height:min(50vw,267.5px);right:50%;transform:translate(50%,-50%);mask-image:linear-gradient(transparent 10%,#000 24% 72%,transparent 90%),linear-gradient(90deg,transparent,#000 15% 90%,transparent)}
+ html.glass-shell.sky-page body header.mast .sinh{width:100%;flex-direction:row;align-items:center;padding-top:6px;gap:6px}
+}

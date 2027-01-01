@@ -1,0 +1,309 @@
+html:root[data-look][data-series]{
+ --sans:Montserrat,Inter,system-ui,sans-serif;--disp:var(--sans);--serif:var(--sans);
+ --bg:#faf5ec;--card:#fffdf8;--field:#fffdf9;--ink:#392622;--mut:#705d54;--line:#e7dbca;--rule:#dac9b5;--acc:#701f25;--on-acc:#fff;--acc2:#91631e;--r:14px;
+ --paper:250,245,236;--tint:#f7eee2;--shadow:0 5px 24px #55351209;--edge:max(4vw,calc(50vw - 620px));
+}
+html:root[data-look=toi][data-series]{
+ --bg:#211917;--card:#2e2320;--field:#362924;--ink:#fff6e6;--mut:#d3bfae;--line:#504038;--rule:#70594b;--acc:#f2d29d;--on-acc:#251714;--acc2:#efc684;--paper:33,25,23;--tint:#402f28;--sky:#211917,#211917
+}
+html[data-look] body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+html[data-look] body:before,html body header.mast:after,html body .mast:before,#tabs .tscroll,#tsub .tg{display:none!important}
+html body header.mast{position:relative;display:block;margin:0;padding:0;max-width:none;width:100%;background:linear-gradient(90deg,var(--bg) 0%,rgba(var(--paper),.96) 20%,rgba(var(--paper),.73) 39%,transparent 70%),url(como.jpg) right 42% / cover no-repeat;border:0}
+html body .mast .mtop{display:flex;background:var(--bg);padding:0 var(--edge);margin:0;min-height:72px;gap:16px;justify-content:space-between;flex-wrap:nowrap}
+html body .mast .qtbrand{display:flex;align-items:center;gap:10px;font:750 clamp(18px,1.75vw,26px)/1.1 var(--sans);letter-spacing:-.04em;color:var(--acc);text-decoration:none;white-space:nowrap}
+.mast .mtools{margin:0;gap:6px}
+.mast .look button span{display:none}
+html body .mast .look,html body .mast .cdnut{background:transparent;border:0;color:var(--acc);box-shadow:none}
+html body .mast .look button,html body .mast #cdnut{padding:0;min-width:40px;width:40px;min-height:40px;height:40px;border:0;background:none;color:var(--acc)}
+.mast .look button[aria-pressed=true]{display:none}
+.mast .look svg{height:22px;width:22px}
+.studio-nav{display:flex;align-items:center;gap:clamp(12px,2vw,32px)}
+html body .studio-nav :is(button,a),html body .studio-menu button{color:var(--acc);background:none;border:none;padding:0;font:500 clamp(14px,1.15vw,17px)/1.4 var(--sans);min-height:42px;display:flex;align-items:center;text-decoration:none;white-space:nowrap}
+html body .studio-nav .chosen{font-weight:750}
+html body .studio-nav :is(button,a):hover,html body .studio-menu button:hover{color:var(--acc2)}
+dialog.studio-menu{width:min(390px,92vw);border:0;padding:24px;border-radius:20px;color:var(--ink);background:var(--card)}
+.studio-menu::backdrop{background:#22181088}
+html body .studio-menu button:first-child{float:right;font-size:26px;width:40px;justify-content:center}
+.studio-menu button:not(:first-child){width:100%}
+html body .mast .mrow{margin:0;padding:24px var(--edge) 0;border:none!important;display:block}
+html body .mast h1{font:750 clamp(32px,3.3vw,52px)/1.18 var(--sans);color:var(--acc);letter-spacing:-.04em;margin:0}
+.mast h1:after{content:'✦';color:#b58a40;font-size:.64em;vertical-align:top;margin-left:.28em}
+html body .mast .sinh{display:block;margin:0;padding:8px var(--edge) 24px;min-height:0}
+#example-note{display:inline-block;color:var(--acc);font-size:12px!important;font-weight:650;opacity:1!important;letter-spacing:.04em}
+html body .mast #fsum{font:500 clamp(14px,1.15vw,17px)/1.55 var(--sans);color:var(--ink);margin:3px 0 13px;max-width:46%}
+html body #fedit,html body #f button[type=submit]{display:inline-flex;align-items:center;justify-content:center;border:none;background:var(--acc);color:var(--on-acc);border-radius:9px;padding:0 18px;min-height:42px;font:600 14px var(--sans)}
+html body main{max-width:1280px;width:92%;padding:20px 0 56px;gap:15px;margin:auto}
+html body main>*{min-width:0}
+html body #tabs{position:static;background:none;border:none;margin:0;padding:0;box-shadow:none}
+html body #tabs:has(#tsub[hidden]){display:none}
+html body #tabs #tsub:not([hidden]){display:grid;grid-template-columns:repeat(6,1fr);gap:8px;border:0;padding:0;margin:0;overflow:visible}
+#tabs #tsub :is(.tgr,.tgb){display:contents}
+html body #tabs #tsub button{padding:0 4px;font:550 14px var(--sans);min-height:44px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--ink);margin:0}
+html body #tabs #tsub button[aria-pressed=true]{color:var(--on-acc);background:var(--acc);border-color:var(--acc)}
+html body #tabs #tsub button:hover{border-color:var(--acc)}
+html body main #ast{background:transparent;border:0;padding:0 3px;margin:0}
+#ast summary{color:var(--acc);font-size:14px}
+#ast .astg{padding:14px 0}
+html body main .card,html body main #bio{border-radius:17px;border:1px solid var(--line);padding:clamp(16px,1.6vw,25px);background:var(--card);box-shadow:var(--shadow)}
+html body main .card h2,html body main .card h3{color:var(--acc);font-family:var(--sans);border:0;letter-spacing:-.025em}
+html body main .card h2{font-size:clamp(20px,1.65vw,25px)}
+html body main :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea){background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:9px}
+html body #out .big{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border:0;padding:0;margin:0 0 14px}
+html body #out .big .chip{min-width:0;padding:12px 5px;border:0;border-radius:10px;background:var(--tint);color:var(--mut);text-align:center;font:500 12px var(--sans)}
+html body #out .big .chip b{color:var(--acc);font-size:clamp(13px,1.2vw,18px);display:block;margin-top:5px}
+#out .big .chip .vi2{display:block;margin:2px 0;color:var(--mut)}
+html body #out .askf{background:var(--tint);color:var(--acc);border:0;border-radius:9px;font:600 14px var(--sans);min-height:40px}
+#out table{font-size:14px}
+#out th{color:var(--mut);font-weight:600}
+#out tr:hover{background:var(--tint)}
+@media(min-width:1000px){#out .grid2{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}}
+@media(max-width:999px){#out .grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:930px){
+html body .mast .mtop{min-height:60px}
+html body main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.studio-nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg);z-index:12;gap:0;padding:6px 0 calc(6px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -1px var(--line)}
+html body .studio-nav :is(button,a){flex-direction:column;justify-content:center;gap:3px;font-size:clamp(11px,3vw,14px);width:20%}
+html body .studio-nav [data-section=bt]{display:none}
+.studio-nav :is(button,a):before{content:'⌂';font:26px/1.1 Georgia,serif}
+.studio-nav [data-section=out]:before{content:'☉︎'}
+.studio-nav [data-section=tv]:before{content:'☯︎'}
+.studio-nav [data-section=ta]:before{content:'⚝'}
+.studio-nav button:last-child:before{content:'✧'}
+html body #tabs #tsub button{font-size:13px}
+}
+@media(max-width:700px){
+html body .mast .mtop{gap:0;padding:0 3.5%}
+html body .mast .qtbrand{gap:7px;font-size:clamp(15px,4.45vw,20px)}
+.mast .qtbrand svg{width:21px}
+.mast .mtools{gap:0}
+html body header.mast{background:linear-gradient(90deg,var(--bg),rgba(var(--paper),.9) 35%,rgba(var(--paper),.62) 62%,transparent 95%),url(como.jpg) 87% bottom/auto calc(100% - 60px) no-repeat}
+html body .mast h1{font-size:29px}
+html body .mast .mrow{padding-top:19px}
+html body .mast .sinh{padding:6px 4% 18px}
+html body .mast #fsum{max-width:74%;font-size:13px}
+html body main{gap:12px;padding-top:14px;width:94%}
+html body #tabs #tsub:not([hidden]){grid-template-columns:repeat(3,1fr);gap:6px}
+html body #tabs #tsub button{font-size:12px;min-height:40px}
+html body main .card{padding:13px}
+html body #out .big .chip{font-size:11px;padding:9px 2px}
+html body #out .big .chip b{font-size:12px}
+html body #out .big .chip .vi2{font-size:11px}
+#out table{font-size:13px}
+#ast summary{flex-wrap:wrap}
+}
+@media print{.studio-nav,.mtools,#fedit{display:none!important}}
+html body .mast .mtools{position:static;flex:none;margin:0}
+html body .mast .sinh{background:none!important}
+.studio-nav svg{display:none}
+.studio-nav :is(button,a):before{display:none}
+@media(max-width:930px){.studio-nav svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}}
+@media(min-width:1000px){
+html body main #out .grid2{display:grid!important;grid-template-columns:minmax(0,1.42fr) minmax(398px,1fr)!important;align-items:stretch}
+#out .grid2>*{min-width:0}
+#out .grid2>.stack{display:contents}
+#out .grid2>.stack>.card:nth-child(2){grid-column:1/-1}
+#out .grid2>.card:first-child{display:flex;flex-direction:column;justify-content:center}
+#out .grid2>.card:first-child .wh{margin-block:auto}
+#out .grid2>.stack>.card:first-child{display:flex;flex-direction:column;min-width:0;padding:clamp(14px,1.3vw,20px)}
+#out .grid2>.stack>.card:first-child table{flex:auto;width:100%;font-size:14px;line-height:1.25}
+#out .grid2>.stack>.card:first-child :is(th,td){padding:2px 3px;vertical-align:middle}
+#out .grid2>.stack>.card:first-child th{padding-block:6px}
+#out .grid2>.stack>.card:first-child button.pl{font-size:14px;line-height:1.2;min-height:32px;padding:0;text-align:left}
+#out .grid2>.stack>.card:first-child .vi2{font-size:12px;line-height:1.2;margin-top:1px}
+#out .grid2>.stack>.card:first-child .hn{font-size:17px}
+}
+html body #out>.aibtn button{font:600 13px var(--sans);background:var(--tint);color:var(--acc);min-height:40px;padding:0 15px;border-radius:9px;border:0}
+@media(min-width:760px){
+main:has(#ast:not([open])) #out.on>.aibtn{float:right;margin-top:-44px;position:relative}
+#out>.stack{clear:both}
+}
+
+/* Shared Test 2 controls. Keep diagrams and chart cell styling independent. */
+html[data-tool]{
+ --wine:#701f25;--gold:#bc904a;
+ --wash:color-mix(in srgb,var(--acc) 6%,var(--card));
+ --edge-soft:color-mix(in srgb,var(--acc) 22%,var(--card));
+}
+.section-intro:empty{display:none}
+html body .mast .section-intro:not(:empty){margin:0;padding:12px var(--edge) 32px;max-width:none;color:var(--ink);font:500 clamp(14px,1.2vw,18px)/1.55 var(--sans);text-wrap:balance;width:calc(2 * var(--edge) + min(48vw,540px))}
+html:is([data-tool=ta],[data-tool=kd]) :is(.mast .sinh,main #bio){display:none!important}
+html:is([data-tool=ta],[data-tool=kd]) body .mast .mrow{padding-top:34px}
+html body main :is(#tv,#bt,#ta,#kd)>.ahead+.note{display:none}
+html body main .tp.card>.ahead{margin:0 0 16px;border:0;padding:0}
+html body main .tp.card>.ahead h2{padding:0;margin:0;font-weight:700;line-height:1.3}
+html body main .tp.card>.ahead h2:before{display:none}
+html body main .tp.card>.ahead .nhac{border:1px solid var(--edge-soft);border-radius:50%;height:42px;width:42px;background:var(--wash);color:var(--acc)}
+html body main .tp.card>.ahead .nhac[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}
+html body .studio-menu button.chosen{font-weight:750}
+html body main :is(#tvf.gopt,#btf.gopt,.nurow,#trf,#pgf,#srf,#snf,#cpf){
+ background:var(--wash);border:1px solid var(--line);border-radius:14px;gap:14px 22px;padding:16px 18px;margin:14px 0 22px;min-width:0
+}
+html body main :is(#tvf,#btf,.nurow,.astg,.boiq,#snf,#cpf,#pgf,#trf,#srf) label,
+html body main #tvf .swf{font:550 14px/1.5 var(--sans);color:var(--ink)}
+html body main .nurow .nuq{margin:0;max-width:none}
+html body main :is(.nuq,#tvf,#btf,#trf,#snf,#cpf,#pgf,#srf) :is(select,input[type=text],input[type=date],input[type=time]){
+ font:500 15px var(--sans);min-height:44px;border-radius:9px;background:var(--field);border:1px solid var(--line);color:var(--ink)
+}
+html body main .tp :is(button[data-ask],.boiact button,.tnav button,.btdv button,.seg button){border-radius:9px;font-family:var(--sans)}
+html body main .tp :is(button[data-ask],.boiact button.boi2){font:600 14px/1.4 var(--sans);background:var(--card);border:1px solid var(--edge-soft);color:var(--acc);min-height:44px;padding:9px 16px}
+html body main .tp button[data-ask]:hover{border-color:var(--acc)}
+html body main .tp :is(.boiact button:not(.boi2),form button[type=submit],.tnav button.now,.seg button[aria-pressed=true]){background:var(--acc);border-color:var(--acc);color:var(--on-acc);border-radius:9px}
+html body main .tp .boiact button:not(.boi2){padding:11px 25px;min-height:46px;font-weight:650}
+html body main .tp button.sw[aria-checked=true]{background:var(--acc);border-color:var(--acc)}
+html body main .tp button.sw[aria-checked=true] i{background:var(--on-acc)}
+html body main .tp>details.orbs{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--wash);margin:20px 0 0}
+html body main .tp>details.orbs>summary{color:var(--acc);font:600 15px/1.45 var(--sans)}
+html body main .tp>p.note{font-size:14px;color:var(--mut);line-height:1.6;max-width:85ch}
+html body main :is(#nuout .nuc,#btout .btbox,#hdout .hdk){background:var(--wash);border:1px solid var(--line);border-radius:14px;padding:18px}
+html body main #nuout .nuc.on,html body main #btout .btdv button[aria-pressed=true]{border-color:var(--acc);background:var(--tint)}
+html body main #nuout .nuc small,html body main #hdout .hdk dt{font-size:14px;color:var(--mut)}
+html body main #nuout .nuc p,html body main #btout .btbox{font-size:14px;line-height:1.6}
+html body main #nuout .nuc>b,html body main #hdout .hdh{color:var(--acc)}
+html body main #hdout .hdk>div:last-child{border:0;padding-bottom:0}
+html body main #hdout .hdk dd{line-height:1.55}
+html body main #hdout .hdh{margin-top:20px}
+html body main #btout .btdv{gap:9px;padding-block:6px}
+html body main #btout .btdv button{padding:10px;font-size:13px}
+html body main #tvf .swf{margin:0;align-self:center}
+html body main :is(#tvf,#btf) button[data-ask]{margin-left:auto}
+html body main :is(#ta,#kd) .boiq{max-width:none;margin:0;gap:8px}
+html body main :is(#ta,#kd) .boiq textarea{border-radius:12px;padding:12px 16px;min-height:74px;background:var(--wash);width:100%}
+html body main :is(#ta,#kd) .boih{font:650 17px/1.4 var(--sans);color:var(--acc);margin:20px 0 12px}
+html[data-look] body #ta #tasp,html[data-look] body #kd #kdpp{gap:12px;--nen:var(--wash);--tm:var(--acc);--tv:var(--gold);--ts:var(--card);--sang:var(--tint)}
+html[data-look] body :is(#tasp,#kdpp) button{border:1px solid var(--line);border-radius:14px;color:var(--ink);background:var(--wash);box-shadow:none;min-width:0}
+html[data-look] body #tasp button{padding:14px;gap:5px}
+html[data-look] body #tasp button:before{display:none}
+html[data-look] body #tasp button .taic{height:60px;margin:0 0 6px}
+html[data-look] body #tasp .tat{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+html[data-look] body #tasp .tat b{white-space:normal;font-size:15px}
+html[data-look] body #tasp button small{font-size:13px;line-height:1.45;margin:0}
+html[data-look] body #kdpp button{padding:16px;gap:6px}
+html[data-look] body :is(#tasp,#kdpp) button:hover{border-color:var(--acc)}
+html[data-look] body :is(#tasp,#kdpp) button[aria-pressed=true]{
+ background:linear-gradient(125deg,#772734,#48161c);border-color:#a47a45;color:#fffbef;--tm:#f2d497;--ts:#6d2027;--tv:#815225;--nen:#581b24
+}
+html[data-look] body #tasp button[aria-pressed=true] .taic g+g .tm{stroke:#681d27}
+html[data-look] body :is(#tasp,#kdpp) button[aria-pressed=true] small{color:#faead5}
+html[data-look] body #tasp .tan{background:var(--card);color:var(--acc)}
+html[data-look] body #tasp button[aria-pressed=true] .tan{background:#f8e0af;color:#502123}
+/* RWS Pam-A · steve-p.org/cards/small/sm_RWSa-X-BA.webp */
+html:root[data-look][data-series]{--lung:url("./rws-back.webp")}
+html body #tafan button[data-taf],html body #tafan .tabo i,html body .tafly .lu{
+ background:#a04a37 var(--lung) center/100% 100% no-repeat!important;
+ filter:none!important;outline:1px solid #562d23;outline-offset:-1px
+}
+html body #tafan button:is(:hover,:focus-visible){box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--gold)}
+html:root[data-look][data-tool=kd]{
+ --kdsg:radial-gradient(ellipse at 30% 20%,var(--card),var(--tint));--kdsv:var(--edge-soft);--kdsk:var(--gold);--kdx1:#edcc8c;--kdx2:#a87a37;--kdxm:var(--tint);--kdxv:var(--acc)
+}
+html body #kd #kdst{border-radius:16px}
+html body main :is(#ta,#kd) .boimsg{color:var(--ink)}
+@media(max-width:820px){
+ html[data-look] body #ta #tasp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0;padding:0;overflow:visible;scroll-snap-type:none}
+ html body main :is(#btf,#tvf) label:has(.yrs){display:grid;grid-template-columns:1fr;gap:6px;width:100%}
+ html body main :is(#btf,#tvf) .yrs{display:flex;gap:8px;align-items:center;width:100%}
+ html body main :is(#btnx,#tvnx){flex:1 1 auto;min-width:74px;padding-inline:4px;text-align:center;font-size:16px}
+ html body main :is(#tvf.gopt,#btf.gopt,.nurow,#trf,#pgf,#srf,#snf,#cpf){padding:12px;gap:12px;margin:10px 0 16px}
+ html body main :is(#tvf,#btf) button[data-ask]{margin:0}
+}
+@media(max-width:600px){
+ html body .mast .section-intro:not(:empty){width:81%;padding:8px 4% 24px;font-size:14px}
+ html:is([data-tool=ta],[data-tool=kd]) body .mast .mrow{padding-top:24px}
+ html body main :is(#tvf,#btf,.nurow) button[data-ask]{width:100%;justify-content:center}
+ html body main :is(#tvf,#btf) label{max-width:100%;min-width:0}
+ html body main #tvf.gopt{justify-content:space-between}
+ html body main #tvf .swf{font-size:12px}
+ html body main #btf.gopt>label{width:100%}
+ html body main #btf.gopt>label select{width:100%}
+ html body main :is(#nuout .nuc,#btout .btbox,#hdout .hdk){padding:14px}
+ html[data-look] body #tasp button{padding:10px}
+ html[data-look] body #tasp button .taic{height:48px;margin:0 0 4px}
+ html[data-look] body #tasp .tat b{font-size:14px}
+ html[data-look] body #tasp .tan{font-size:11px;padding:2px 6px}
+ html[data-look] body #tasp button small{font-size:12px}
+ html[data-look] body #kd #kdpp{grid-template-columns:1fr;gap:8px}
+ html[data-look] body #kdpp button{padding:12px}
+ html body #kd #kdst{padding:14px;gap:12px}
+}
+
+/* Keep the bar separate from the illustrated masthead while scrolling. */
+@media screen and (min-width:931px){
+ html[data-look]{scroll-padding-top:80px}
+ html body header.mast{padding-top:66px;isolation:auto;z-index:510}
+ html body .mast .mtop{position:fixed;inset:0 0 auto;z-index:510;height:66px;min-height:66px;border-bottom:1px solid var(--line);box-shadow:0 3px 14px #16090512}
+ html body .studio-nav .chosen{box-shadow:inset 0 -3px var(--acc)}
+ html body .studio-nav :is(a,button){font-size:clamp(14px,1.12vw,17px);white-space:nowrap}
+}
+@media screen and (min-width:931px) and (max-width:1100px){
+ .studio-nav{gap:12px}
+ html body .mast .mtop{padding-inline:2%;gap:8px}
+}
+html:root[data-look][data-series]{
+ --ink:#281d19;--mut:#58473e;--line:#c8b6a3;--rule:#88715e;--grid:var(--rule);
+ --fire:#a82d1e;--earth:#30652e;--air:#79520a;--water:#1d5189;
+ --edge-soft:var(--line);--mx-m70:var(--acc);--mx-f7:var(--wash);--mx-f14:var(--tint);
+ --mx-a9:var(--wash);--mx-a14:var(--tint);
+}
+html:root[data-look=toi][data-series]{
+ --ink:#fff9ef;--mut:#e3d4c5;--line:#766257;--rule:#b69b84;--card:#2b221f;--field:#332824;
+ --fire:#ffac93;--earth:#a3e1a3;--air:#ffda85;--water:#9fcfff
+}
+html[data-look] body main{font:500 16px/1.6 var(--sans);font-variant-numeric:tabular-nums}
+html[data-look] body main :is(.tp>p.note,.note,.tvleg,.tvph,.nurow label,.nuc p,.btbox,.hdk dt,.boimsg,#tasp button small,#kdpp button small){
+ font:500 15px/1.6 var(--sans);color:var(--mut)
+}
+html[data-look] body main :is(.card,.btbox,.hdk,.nuc,details.orbs,input,select,textarea){border-color:var(--line)}
+html[data-look] body main :is(.tp,.card) :is(td,th){border-color:var(--line)}
+html[data-look] body main :is(.tp,.card) th{color:var(--mut);font-weight:650}
+html[data-look] body main .vi2{color:var(--mut);font-weight:500}
+html[data-look] body main :is(.card,.btbox,.nuc,.hdk) :is(h3,h4){font-family:var(--sans);line-height:1.4}
+html[data-look] body main :is(input,select,textarea){font-family:var(--sans);font-size:16px}
+html[data-look] body main :is(.note,.tvleg,.tvph) {opacity:1}
+html[data-look] body main :is(.tp,.card) table{font-size:clamp(14px,1.1vw,16px);line-height:1.45}
+html[data-look] body main #out .grid2>.stack>.card:first-child :is(table,button.pl){font-size:clamp(14px,1.1vw,16px);line-height:1.32}
+html[data-look] body main #out .grid2>.stack>.card:first-child .vi2{font-size:13px}
+html[data-look] body main #out .grid2>.stack>.card:first-child td{padding-block:4px}
+html[data-look] svg.wh text{font-weight:600}
+html[data-look] svg.wh :is(circle,line,path)[stroke="var(--rule)"]{stroke-opacity:1}
+html[data-look] #tvout .tvg{background:var(--rule);border-color:var(--rule)}
+#tvout .tvw:not(.fit) .tvc{font:550 clamp(13px,1.04vw,15px)/1.5 var(--sans);padding:clamp(6px,.74vw,12px)}
+#tvout .tvw:not(.fit) .tvt{font-size:clamp(15px,1.2vw,18px);color:var(--acc);flex-wrap:wrap}
+#tvout .tvw:not(.fit) .tvm{font-size:clamp(16px,1.24vw,19px);margin:6px 0;line-height:1.4}
+#tvout .tvw:not(.fit) :is(.tvcc,.tvf,.tvvc){font-size:13px;font-weight:550}
+#tvout .tvw:not(.fit) :is(.tvds,.tvbad,.tvh,.tvthan){font-size:11px}
+#tvout .tvw:not(.fit) :is(.tvcen,.tvhoa){font-size:15px;line-height:1.55}
+#tvout .tvp li.lu{font-size:1em;font-weight:650}
+#tvout .tvp ul.x{font-weight:550}
+#tvout .tvf{border-top:1px solid var(--line);padding-top:6px;margin-top:7px;flex-wrap:wrap}
+#tvout .tvc.menh{box-shadow:inset 0 0 0 2px var(--acc)}
+#tvout .tvc:is(:hover,:focus-visible,.on){box-shadow:inset 0 0 0 2px var(--acc);background:var(--tint)}
+@media(max-width:700px){
+ html[data-look] body main #tasp button small{font-size:13px}
+ html[data-look] body main .tp table{font-size:13px}
+ #tvout .tvw:not(.fit) .tvg{min-width:880px}
+}
+html[data-look=toi] main :is(.hc3,.wx.h3){--hd-violet:#d7c4ff}
+html[data-look=sang] main .hc3{--hd-violet:#584195}
+html[data-look] main table :is(th,.vi2){font-size:13px;line-height:1.38}
+html[data-look] body main table .vi2:not(.in){font-size:13px}
+html[data-look] body main .tp p.note{line-height:1.65}
+@media screen and (min-width:931px){
+ html body .studio-nav :is(a,button){border-radius:0}
+}
+@media(max-width:600px){
+ html[data-look] body main table .vi2:not(.in){font-size:12px}
+}
+
+html body #tafan.luot button.giua{box-shadow:0 0 0 2px #fff1d6,0 0 0 4px #ab793d,0 6px 16px #30170655}
+@media screen and (min-width:701px) and (max-width:930px){
+ html[data-look]{scroll-padding-top:66px}
+ html body header.mast{padding-top:54px;z-index:510}
+ html body .mast .studio-nav{top:0;bottom:auto;height:54px;padding:0 2%;box-shadow:0 1px var(--line)}
+ html body .studio-nav :is(a,button){width:auto;font-size:14px;flex-direction:row;gap:6px;border-radius:0}
+ html body .studio-nav .chosen{box-shadow:inset 0 -2px var(--acc)}
+ html body .studio-nav svg{width:19px;height:19px}
+}
+
+
+
+html.settings-only,html.settings-only body{background:transparent!important}html.settings-only body>*:not(#lgd),html.settings-only body:before,html.settings-only body:after{visibility:hidden!important}

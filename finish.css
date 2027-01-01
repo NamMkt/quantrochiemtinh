@@ -1,0 +1,388 @@
+/* Test 2 · shared controls and artwork */
+.home-view .tiles>*{position:relative;isolation:isolate;overflow:hidden;background:#20161b;color:#fffaf1;border:1px solid #bfa07855;text-shadow:0 1px 4px #0009;transition:transform .2s}
+.home-view .tiles>*:before{content:""!important;position:absolute;inset:0;z-index:-1;margin:0;background:linear-gradient(0deg,#0d0909fa,rgba(14,8,9,.78) 23%,transparent 68%),url(art1.jpg) var(--x,16.5%) var(--y,0%)/auto 394% no-repeat}
+.home-view .tiles>:nth-child(even){--x:83.5%}
+.home-view .tiles>:is(:nth-child(3),:nth-child(4)){--y:33.33%}
+.home-view .tiles>:is(:nth-child(5),:nth-child(6)){--y:66.66%}
+.home-view .tiles>:nth-child(n+7){--y:100%}
+body.home-view #guide{background:#291b0e;color:#fff7df}
+body.home-view #guide:hover{transform:translateY(-3px)}
+.home-view footer span{font-size:14px;max-width:48ch;line-height:1.5}
+.home-view footer small{align-self:center}
+.home-view .tiles small{color:#fff9f0}
+html.glass-shell[data-tool][data-look] body{
+ --pane:color-mix(in srgb,var(--card) 92%,transparent);
+ --qt-edge:color-mix(in srgb,var(--ink) 19%,transparent);
+ --lift:inset 0 1px 0 #ffffff1a,0 6px 20px #2916100a;
+ & :is(dialog,.quickHD>div,#nuout .nuc:not(:first-child),.btbox,.kdfirst,.hdk){border:1px solid var(--qt-edge);border-radius:18px;box-shadow:var(--lift)}
+ & dialog[open]{max-height:88dvh;overscroll-behavior:contain}
+ & dialog :is(p,li),& main :is(.boitx,.btbox,.nuc,.kdfirst,.note,.hdk) p{line-height:1.7;text-wrap:pretty}
+ & main :is(.boitx,.btbox,.kdfirst,.nuc):not(.nup1) p{max-width:76ch}
+ & main :is(.boitx,.btbox,.kdfirst,.note,.nuc,.hdk,.nurs,.nup,.why){overflow-wrap:anywhere}
+ & main :is(th,td){font-variant-numeric:tabular-nums;line-height:1.48}
+ & main :is(.btt,.hrt,.nurs,.tvleg,.boitx,.kdpair){font-size:clamp(14px,1.13vw,16px)}
+ & main table :is(td,th){border-color:var(--qt-edge)}
+ & main :is(.boitx,.nuh3,.hdgrp,.btsec,.kdsec){scroll-margin-top:90px}
+ & main :is(button[data-ask],button.askf,.aibtn button),& main #bio .uxRow .uxBtn{font:550 14px/1.4 var(--sans);color:var(--acc);border:none;background:none;box-shadow:none;min-height:42px;padding:6px 8px;text-decoration:underline;text-decoration-color:var(--qt-edge);text-underline-offset:5px}
+ & :is(button,a,summary,select):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+ & main .uxRow:is(.uxAstro,:has(+ #nuout)):not([hidden]){flex-wrap:nowrap;overflow-x:auto;gap:16px;margin:0 0 8px;scrollbar-width:thin}
+ & main .uxRow:is(.uxAstro,:has(+ #nuout)) .uxBtn{border:0;border-radius:0;background:none;white-space:nowrap;min-height:42px;padding:6px 1px;color:var(--mut);font-size:14px}
+ & main .uxRow:is(.uxAstro,:has(+ #nuout)) .uxBtn:hover{color:var(--acc);box-shadow:inset 0 -2px var(--acc)}
+ & main #out .crystal .zoomLens,& main :is(#bt,#hd) .tinyTip{border:none;padding:0;min-width:40px;min-height:40px;font:22px/1 var(--sans);color:var(--acc);background:none;vertical-align:middle}
+ & main #out .crystal .zoomLens{position:absolute;right:0;top:0;border-radius:50%;border:1px solid var(--qt-edge);background:var(--card);z-index:1}
+ & #tabs .allCharts{display:none}
+ & #tv .touchGuide{font-size:14px;color:var(--mut);line-height:1.5;margin:12px 0 5px}
+ & #tv .tvTools:before{display:none}
+ & #tv .tvTools{background:none}
+ & #tvout .tvc.on{outline-width:3px}
+ & #tvout .tvg:has(.tvc.on) .tvc:not(.on,.tvtp,.tvnh,.tvhai){background:color-mix(in srgb,var(--ink) 4%,var(--card));filter:saturate(.72)}
+ & .palaceNav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;margin:0 0 12px}
+ & .palaceNav>*{color:var(--ink);background:var(--tint);border:1px solid var(--qt-edge);border-radius:12px;font-size:14px;padding:7px;min-height:44px;min-width:0}
+ & .palaceNav select{font-weight:650}
+ & #ta #tasl{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+ & #ta #tasl .spreadPicker{font-weight:600;border:none;padding:0 6px;min-height:40px;background:none;color:var(--acc);margin:0}
+ & #ta #tast{scroll-margin-top:84px}
+ & #ta.drawing :is(#tasl,#tasp,.spreadHint){display:none}
+ & #ta.drawing #tamsg{font-weight:600;color:var(--ink)}
+ & #ta #taout .tard{padding-block:22px}
+ & #ta #taout .tard h3,& #kd #kdout .kdsec h3{font-size:clamp(19px,1.7vw,24px);letter-spacing:-.015em}
+ & main #kd #kdst #kdmam{background:#52351d url(art0.jpg) center/102% no-repeat;outline:none;box-shadow:0 5px 0 #51311c,0 12px 25px #24180944}
+ & main #kd #kdmam:focus-visible{outline:3px solid var(--acc)}
+ & #kd #kdring{inset:13%}
+ & #kd #kdring .tg:not(.on){opacity:.25}
+ & #kd .xuq .mt{background:radial-gradient(circle at 35% 21%,#ffeca9,#cb8e40 60%,#78431f);box-shadow:inset 0 0 0 2px #f4c677,inset 0 0 0 4px #74411b,inset 0 0 0 6px #f8d48a}
+ & #kd .xuq .mt.sau{background:radial-gradient(circle at 35% 21%,#edbc84,#a86235 70%,#683119)}
+ & #kd .xuq .mt circle{fill:transparent;stroke:#481e0a;stroke-width:1.5}
+ & #kd .xuq .mt text{font:700 46px Georgia,serif;fill:#47230e}
+ & #kd #kdcast h3{font-size:clamp(24px,2vw,31px);color:var(--acc);margin:6px auto}
+ & #kd .kdpair .kdq{padding:14px 6px;border-radius:14px;background:var(--tint)}
+ & #kd .kdpair .kdq+.kdq{background:var(--card);border:1px solid var(--qt-edge)}
+ & #hd:not([hidden])>.tinyTip,& #hd:not([hidden])>.aibtn{display:inline-flex;align-self:start}
+ & #hd:not([hidden])>.tinyTip{float:right}
+ & #hd .uxAdvanced{margin:0 0 12px}
+ & .quickHD{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+ & .quickHD>div{padding:16px;background:var(--pane);display:grid;align-content:start;gap:6px;line-height:1.4}
+ & .quickHD strong{font-size:18px;color:var(--acc);overflow-wrap:anywhere}
+ & .quickHD :is(small,span){font-size:14px;color:var(--mut)}
+ & .quickHD small{font-weight:600}
+ & #nuout .nup .nuc{border:0;box-shadow:none;background:none;padding:10px}
+ & #nuout .nup .nuc.on{background:var(--tint)}
+ & #nuout .nup .nuc p{margin:6px 0}
+ & #nuout .nup .nuch{border-color:var(--qt-edge)}
+}
+html.glass-shell[data-tool=nu][data-look] body .serviceArt span.jewel{
+ display:block;position:relative;font:700 clamp(112px,12vw,200px)/1 Georgia,serif;transform:translateY(-12%);
+ color:transparent;background:linear-gradient(115deg,#613519,#fff8df 22%,#bb7442 23%,#f5d3a6 41%,#805031 42%,#fff8da 59%,#a56840 60%,#fcd6b3 77%,#582b15);
+ background-clip:text;-webkit-text-stroke:1px #fff1ce;text-shadow:none;filter:drop-shadow(1px 2px 0 #814d38) drop-shadow(3px 4px 0 #c99a72) drop-shadow(0 8px 5px #30120970)
+}
+html.glass-shell[data-tool=nu] .jewel:after{content:attr(data-value);position:absolute;inset:0;background:repeating-conic-gradient(from 20deg at 25% 58%,#fff6d68c 0 14deg,#75381244 14deg 27deg,transparent 27deg 52deg);background-clip:text;color:transparent}
+@media(max-width:930px){
+ html.glass-shell[data-look][data-tool] body{
+ & .quickHD{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ & .quickHD>div{padding:12px}
+ & .quickHD strong{font-size:16px}
+ & .quickHD :is(small,span){font-size:13px}
+ & #hd:not([hidden]){display:block}
+ & #tabs:has(#tsub:not([hidden])){position:relative;padding-right:46px}
+ & #tabs #tsub:not([hidden])+.allCharts{position:absolute;right:0;top:50%;transform:translateY(-50%);display:block;background:var(--card);border-radius:50%;width:42px;height:42px;padding:0;border:1px solid var(--qt-edge);color:var(--ink)}
+ & main .uxRow:is(.uxAstro,:has(+ #nuout)):not([hidden]){gap:12px}
+ & main .uxRow:is(.uxAstro,:has(+ #nuout)) .uxBtn{font-size:13px}
+ }
+}
+@media(max-width:700px){
+ html.glass-shell[data-look][data-series]:is([data-tool=hd],[data-tool=nu],[data-tool=kd]) body header.mast{padding:calc(48px + clamp(127px,36vw,170px)) 0 10px;min-height:0}
+ html.glass-shell[data-look][data-series]:is([data-tool=hd],[data-tool=nu],[data-tool=kd]) body .serviceArt{height:clamp(135px,39vw,183px);top:48px;width:100%;background-size:auto 200%}
+ html.glass-shell[data-tool=nu][data-look] body .serviceArt span.jewel{font-size:clamp(74px,21vw,100px)}
+ html.glass-shell[data-tool=ta][data-look] body header.mast{padding:calc(48px + clamp(128px,35vw,170px)) 0 10px;min-height:0;background:linear-gradient(transparent 60%,var(--bg) 79%),var(--scene) center 26px / auto clamp(195px,51vw,260px) no-repeat}
+ html.glass-shell[data-tool=ta][data-look] body #ta #tafan.nghi{height:clamp(128px,36vw,160px)}
+ html.glass-shell[data-tool=ta][data-look] body #ta #tafan.nghi .tabo i.pearlBack{width:clamp(51px,15vw,76px)}
+ html.glass-shell[data-tool=ta][data-look] body #ta #tasp button{flex-basis:30%;min-width:92px}
+ html.glass-shell[data-tool=ta][data-look] body #ta .boiact{margin-top:8px}
+ html.glass-shell[data-tool=ta][data-look] body:has(#ta.drawing) header.mast{padding:80px 0 5px;background:var(--bg)}
+ html.glass-shell[data-tool=ta][data-look] body:has(#ta.drawing) .section-intro{display:none}
+ html.glass-shell[data-tool=tv][data-look] .palaceNav>*{font-size:13px;padding:4px}
+ html.glass-shell[data-tool=nu][data-look] body #nuout .nup .nuc{padding:4px 12px}
+ .home-view .tiles>*{min-height:148px}
+ .home-view .tiles small{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html.glass-shell :is(button,a,.tvc){transition:color .16s,background-color .16s,border-color .16s}
+ html.glass-shell dialog[open]{animation:qtReveal .18s ease-out}
+ @keyframes qtReveal{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+}
+
+.home-view .tiles>*:before{inset:0 auto 0 50%;width:auto;height:100%;aspect-ratio:3;transform:translateX(-25%);background:url(art1.jpg) center var(--y,0%)/100% 394% no-repeat}
+.home-view .tiles>*:nth-child(even):before{transform:translateX(-75%)}
+.home-view .tiles>*:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0d0909fa,rgba(14,8,9,.8) 25%,transparent 69%)}
+html.glass-shell[data-tool=ta][data-look] body main #ta:not(.drawing) .resumeSpreads{display:none}
+html.glass-shell[data-tool=ta][data-look] body main #ta .resumeSpreads{border:none;display:block;margin:0 auto;font-size:14px;background:none;color:var(--mut);padding:10px}
+html.glass-shell[data-tool=ta][data-look] body main #ta #tasl:has(+ #tasp) .spreadPicker{float:right}
+
+
+body.home-view .tiles small{font-size:clamp(13px,1.03vw,16px);font-weight:450;margin-top:5px;line-height:1.35}
+html.glass-shell[data-tool=hd] body .quickHD strong{font-size:clamp(15px,1.25vw,18px);line-height:1.45}
+html.glass-shell[data-tool=nu] body .serviceArt{background-size:100% 200%}
+@media(max-width:700px){
+ body.home-view .tiles small{font-size:12px}
+ html.glass-shell[data-tool=ta][data-look] body header.mast{background-size:auto,100% 100%}
+}
+/* Reading layout across the seven palettes */
+body.home-view .hero h1{font-weight:600;letter-spacing:-.045em}
+body.home-view .tiles>*{container-type:inline-size}
+body.home-view .tiles>*:before{height:max(100%,33.5cqw);width:auto;aspect-ratio:6;background-size:100% 400%;top:50%;translate:0 -50%}
+body.home-view footer{align-items:center;gap:12px 24px;padding-block:30px max(36px,env(safe-area-inset-bottom))}
+body.home-view footer span{flex:1 1 240px}
+#backTop{font:inherit;color:inherit;border:1px solid #b790695e;border-radius:30px;background:none;min-height:44px;padding:0 16px;cursor:pointer}
+html.glass-shell[data-tool][data-look] body{
+ & main :is(.note,.why,.uxText,.boitx,.nurs,.hdk dd,.uxAdvanced summary),& dialog .uxText{font-size:clamp(15px,1.15vw,17px);line-height:1.65}
+ & main :is(.nuh3,.nug,.big,.hdc1,.hdk,#kdout,.kdfirst,.readMore){scroll-margin-top:92px}
+ & main :is(button[data-ask],.aibtn button[data-ask],button.askf,.readNow){min-height:44px;padding:8px 14px;border-radius:24px;color:var(--ink);font:550 14px/1.4 var(--sans);background:var(--tint);border:1px solid var(--qt-edge);text-decoration:none;margin:0}
+ & main :is(#out.on,#hd:not([hidden]))>.aibtn{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;float:none!important;position:static!important;margin:0 0 12px!important;width:100%;grid-column:1/-1}
+ & main .aibtn .explain,& main .explain{order:-1;min-height:44px;border:none;background:transparent;font:550 14px/1.4 var(--sans);color:var(--acc);padding:6px 2px;text-decoration:underline;text-decoration-color:var(--qt-edge);text-underline-offset:4px}
+ & main #kdpl{display:flex;justify-content:space-between;align-items:center}
+ & main #kd #kdpp button{height:auto;padding:12px 9px}
+ & main #kd #kdpp button small{font-size:13px;line-height:1.5;white-space:normal;text-wrap:pretty}
+ & main #kd #kdpp button[aria-pressed=true]{background:var(--acc)!important;color:var(--on-acc)!important;border-color:transparent}
+ & main #kd #kdpp button[aria-pressed=true] small{color:inherit!important}
+ & #kdout .kdfirst{background:var(--tint);margin:12px 0 20px;padding:20px}
+ & .readMore{border-top:1px solid var(--qt-edge);padding-block:6px}
+ & .readMore summary{padding:12px 0;cursor:pointer;font-weight:600;line-height:1.5}
+ & .readMore[open] summary{color:var(--acc)}
+ & .readMore .kdsec{margin:0 0 16px}
+ & #nuout>.nuh3{font-size:clamp(20px,1.8vw,26px);font-weight:600;line-height:1.35;margin:32px 0 14px;text-wrap:balance}
+ & #nuout .nug>.nuc:first-child{box-shadow:var(--lift)}
+ & #nuout .nurs{line-height:1.65;row-gap:10px}
+ & main .uxRow:is(.uxAstro,:has(+ #nuout)):not([hidden]){justify-content:space-between;gap:4px;max-width:560px;margin:0 auto 12px;border-bottom:1px solid var(--qt-edge)}
+ & main .uxRow:is(.uxAstro,:has(+ #nuout)) button.uxBtn{color:var(--ink);font-weight:550;min-height:44px;padding:5px}
+ & #hdout .quickHD{margin:6px 0 22px}
+ & #hdout .quickHD strong{font-size:17px;line-height:1.4;text-wrap:pretty}
+ & #hdout .quickHD small{color:var(--ink);font-size:14px}
+ & #hdout .quickHD>div{gap:4px}
+
+ & #ta .drawCount:not([hidden]){display:block;text-align:center;font-size:14px;font-weight:600;color:var(--acc);margin:6px auto}
+ & #ta .drawCount[hidden],& #ta.drawing>.uxRow{display:none}
+ & #ta #taout+.uxRow{justify-content:center}
+ & #ta #taout+.uxRow button{min-height:44px;font-weight:600}
+ & #tv .touchGuide{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-block:4px}
+ & #tv .touchGuide .explain{flex-shrink:0}
+ & #tv .readNow{display:none}
+}
+@media(max-width:930px){
+ body.home-view footer{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+ html.glass-shell[data-tool][data-look] body{
+ & main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ & main :is(input:not([type=checkbox],[type=radio]),textarea,select){font-size:16px}
+ & #hdout .quickHD{grid-template-columns:1fr 1fr}
+ & #hdout .quickHD>div:nth-child(-n+2){grid-column:1/-1}
+ & #hdout .quickHD>div{padding:14px}
+ & #hdout .quickHD strong{font-size:16px}
+ & #hdout .quickHD span{font-size:14px}
+ & #hd .uxAdvanced{margin:0 0 14px}
+ & #hd .uxAdvanced summary{padding-block:6px}
+ & #tv .readNow{display:block;width:100%;margin-bottom:8px;background:var(--acc);color:var(--on-acc)}
+ & #tv .touchGuide{font-size:13px}
+ & #tv .touchGuide .explain{max-width:104px}
+ & main .uxRow:is(.uxAstro,:has(+ #nuout)) button.uxBtn{font-size:clamp(12px,3.55vw,15px);padding-inline:2px}
+ & main #ta #tasp{gap:8px;scroll-padding-inline:0}
+ & main #ta #tasp button{flex:0 0 calc((100% - 16px)/3);min-width:0}
+ & main #ta #tasp .tat b{font-size:13px;white-space:normal;text-wrap:balance}
+ & main #ta #tasl button.spreadPicker{min-height:44px;font-size:14px}
+ & main #ta.drawing>.boiq{display:none}
+ & main #ta.drawing .resumeSpreads{min-height:44px;color:var(--ink)}
+ }
+ html.glass-shell.sky-page[data-tool] body #tabs:has(#tsub:not([hidden])){padding:0;margin:8px 0}
+ html.glass-shell.sky-page[data-tool] body #tabs #tsub:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;mask-image:none;overflow:visible;border-radius:20px;padding:4px}
+ html.glass-shell.sky-page[data-tool] body #tabs #tsub button{padding:0 2px;font-size:clamp(12px,3.35vw,14px);min-height:42px;white-space:normal}
+ html.glass-shell.sky-page[data-tool] body #tabs #tsub+.allCharts{display:none!important}
+ html.glass-shell[data-tool][data-look].tvReading body #tv .readNow,
+ html.glass-shell[data-tool][data-look].tvReading body .mast .mtop .studio-nav,
+ html.glass-shell[data-tool=ta][data-look] body:has(#ta.drawing) .mast .mtop .studio-nav{display:none}
+ html.glass-shell[data-tool=ta][data-look] body:has(#ta.drawing) #ta .resumeSpreads{display:block}
+ html.glass-shell[data-tool][data-look] body main :is(#hd,#out)>.aibtn button{font-size:13px;padding-inline:8px}
+}
+@media(max-width:375px){
+ html.glass-shell[data-tool][data-look] body main :is(#hd,#out)>.aibtn{display:grid;grid-template-columns:1fr 1fr}
+ html.glass-shell[data-tool][data-look] body main :is(#hd,#out)>.aibtn button{padding:5px;white-space:normal}
+}
+
+html.sky-page body main:before{width:100%}
+html.glass-shell.sky-page body main .uxRow.uxAstro:not([hidden]){width:100%;margin:0 auto 4px}
+html.glass-shell.sky-page body main #out.on{margin-top:0;padding-top:0}
+html.glass-shell[data-tool] #kdpl .explain{order:1}
+html.glass-shell[data-tool] main #kd #kdmam{max-width:100%;height:auto;aspect-ratio:1}
+html.glass-shell[data-tool] main #kd #kdst{overflow:clip;overflow-clip-margin:6px}
+@media(max-width:930px){
+ html[data-tool]{scrollbar-gutter:auto;scrollbar-width:none}
+ html.glass-shell[data-tool] main #kd #kdst{grid-template-columns:minmax(0,1fr)!important;justify-items:center}
+ html.glass-shell[data-tool] main #kd #kdst .kdhx{width:100%;grid-column:1;grid-row:auto}
+ html.glass-shell[data-tool] main #kd #kdst #kdmam{width:min(60vw,245px)}
+ html.glass-shell[data-tool] body main #ast:not([open]){min-height:0;margin:0;padding-block:0}
+ html.glass-shell[data-tool] body main #out.on>.aibtn{margin:4px 0 10px!important}
+}
+
+@media(max-width:930px){
+ html.glass-shell[data-tool=kd] body main #kd #kdst .kdtr{display:grid;width:100%;gap:10px}
+ html.glass-shell[data-tool=kd] body main #kd #kdst .kdtr .boiact{flex-wrap:wrap}
+ html.glass-shell[data-tool=kd] body main #kd #kdst .kdtr .boiact button{white-space:normal}
+ html.glass-shell[data-tool=kd] body main #kd #kdst.xong .kdtr{display:contents}
+ html.glass-shell[data-tool=kd] body main #kd #kdst.xong .kdhx{grid-row:1}
+ html.glass-shell.sky-page body main #out .grid2>.card:first-child .crystal{width:100%;margin-inline:0}
+ html.glass-shell[data-tool=ta] body #ta.drawing #tast{overflow-x:clip;overflow-y:visible}
+ html.glass-shell[data-tool] body main #out .crystal .zoomLens{right:3px}
+}
+
+html.glass-shell.sky-page[data-tool=out] body main{row-gap:5px}
+html.glass-shell.sky-page[data-tool=out] body main #tabs{margin-bottom:0}
+html.glass-shell[data-tool=kd] main #kd .bdhai:not(.mot){margin-inline:0;padding-inline:0;scroll-padding-inline:0}
+html.glass-shell[data-tool] body main #hdout details.readMore{min-width:0;max-width:100%}
+html.glass-shell[data-tool] body main #hdout details.readMore summary{color:var(--acc);font-size:16px}
+html.glass-shell[data-tool] body main :is(.readMore, .uxAdvanced) summary{cursor:pointer}
+@media(max-width:930px){
+ html.glass-shell.sky-page[data-tool=out] body main{row-gap:0}
+ html.glass-shell.sky-page[data-tool=out] body main .uxAstro.uxRow:not([hidden]){margin-bottom:0}
+ html.glass-shell[data-tool] body main #tv .touchGuide .explain{font-size:13px}
+}
+/* Reading controls share hit areas, spacing and the active service palette. */
+html.glass-shell[data-tool][data-look] body{
+ & .focusRead{display:none}
+ & main button.aiLink, & main :is(#tvf,#btf,.nurow,.aibtn) button.aiLink{
+   background:transparent!important;border:0!important;box-shadow:none!important;color:var(--mut)!important;
+   font:500 14px/1.35 var(--sans)!important;min-height:44px!important;padding:6px 8px!important;
+   text-decoration:underline!important;text-decoration-color:var(--qt-edge)!important;text-underline-offset:4px
+ }
+ & main button.aiLink:hover{color:var(--ink)!important}
+ & main .sectionLinks,& .lensControls{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 auto 14px;max-width:560px;border-bottom:1px solid var(--qt-edge)}
+ & main .sectionLinks button,& .lensControls button,& main .hdFocus,& main .focusRead{
+   font:550 14px/1.35 var(--sans);min-height:44px;color:var(--ink);padding:6px 10px;border:0;background:transparent;cursor:pointer
+ }
+ & main .sectionLinks button:hover{color:var(--acc);box-shadow:inset 0 -2px var(--acc)}
+ & .lensControls{justify-content:center;border:0}
+ & .lensControls button,& main .hdFocus,& main .focusRead{padding-inline:15px;background:var(--card);border:1px solid var(--qt-edge);border-radius:24px}
+ & .lensControls button[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}
+ & dialog.uxLarge .uxZoom{max-height:60dvh;overscroll-behavior:contain}
+ & dialog.uxLarge .uxZoom svg{max-width:none}
+ & :is(.readerClose,.uxClose){min-width:44px;min-height:44px}
+ & main #hdout :is(.quickHD,.hdr,.hdc1,.readMore){scroll-margin-top:86px}
+ & main #hdout .hdFocus{display:block;margin:0 auto 12px}
+ & main #hdout .hdc1.graphReading{
+  position:fixed;inset:0;z-index:5000;box-sizing:border-box;max-width:none;width:100%;height:100dvh;
+  background:var(--bg);overflow:auto;overscroll-behavior:contain;border-radius:0;padding:0 12px 32px
+ }
+ & main #hdout .graphReading:before{display:none!important}
+ & main #hdout .graphReading .hdFocus{position:sticky;top:8px;z-index:5;background:var(--card);margin:8px auto 16px}
+ & main #hdout .graphReading svg{display:block;width:100%;max-width:650px;height:auto;margin:auto}
+ & main #hdout .graphReading .hdleg{justify-content:center}
+ & main #hdout .graphReading .hdhint{text-align:center}
+ & main #nu .nurow{margin-block:14px;align-items:center}
+ & main #nu .nurow .nuq{flex:1;min-width:0}
+ & main #nu .nurow .aiLink{width:auto}
+ & main #nu>.note .explain{margin-left:8px}
+ & main #kd #kdst:not(.xong) .kdtr{grid-template-columns:minmax(0,1fr);align-content:start}
+ & main #kd #kdst:not(.xong) .kdtr .boiact{grid-row:1;margin:0 0 6px;gap:10px}
+ & main #kd #kdst:not(.xong) .kdtr #kdmam{grid-row:2}
+ & main #kd #kdst:not(.xong) .kdtr .boimsg{grid-row:3}
+ & main #kd #kdgo,& main #kd #kdall{min-height:46px}
+}
+html[data-tool=hd]:has(.graphReading){overflow:hidden}
+html[data-tool=hd]:has(.graphReading) body .mast .mtop{visibility:hidden}
+html.glass-shell.tvReading[data-tool=tv] body #tv .touchGuide{display:none}
+html.glass-shell.tvReading[data-tool=tv] body #tv .focusRead{display:block;pointer-events:auto}
+html.glass-shell.tvReading[data-tool=tv] body #tv .tvTools{justify-content:space-between;gap:6px;background:var(--card)}
+@media(max-width:930px){
+ html.glass-shell[data-tool][data-look] body{
+  & main :is(#tvf,#btf) :is(select,.yrs button,.yrs input,button.tvOptions),
+  & main :is(.jadeTabs,.tvzb,.uxAstro,.tvTools,.btbox) button,
+  & main :is(.explain,.tinyTip,.zoomLens,.readerMore),& main #tabs #tsub button,
+  & main #ast summary, & .mast #fedit, & .mast .look button,& .mast #cdnut{
+    min-height:44px!important;box-sizing:border-box
+  }
+  & main :is(#tvf,#btf) .yrs button,& main :is(.tinyTip,.zoomLens),& .mast #fedit{min-width:44px!important;padding-inline:0}
+  & main :is(#tvf,#btf) .yrs button{width:44px!important;flex:0 0 44px}
+  & main :is(#tvf,#btf) .yrs input{min-width:0;width:100%;flex:1 1 46px}
+  & main :is(#tvf,#btf) .yrs{gap:3px}
+  & main :is(#tvf,#btf).gopt{row-gap:5px}
+  & main #tv #tvout.tvsm .tvzb{height:54px;padding:4px}
+  & main #tv:has(.tvsm) .tvTools{height:54px;margin:0 0 -54px}
+  & main #tv .tvTools .tvFocus{padding-inline:9px}
+  & main #tv .tvzb button{padding-inline:8px}
+  & main .sectionLinks button{font-size:clamp(12px,3.5vw,15px);padding-inline:3px}
+  & main #hd .uxAdvanced{margin-bottom:0}
+  & main #hd .aibtn{margin-bottom:0!important}
+  & main #hdout .quickHD>div{padding:12px}
+  & main #hdout .quickHD strong{font-size:16px}
+  & main #nuout .numTitle{margin:8px 0 12px}
+  & main #nuout .numChoices button{font-size:13px}
+  & main #nuout .numChoices b{font-size:36px}
+  & main #nu>.note{font-size:14px;margin:12px 0 0}
+  & main #nu .nurow{padding:12px;gap:4px;margin:6px 0 18px}
+  & main #nu .nurow .nuq{width:100%}
+  & main #nu .nurow .aiLink{align-self:end}
+  & main #kd #kdst{margin-top:8px}
+  & main #kd #kdst:not(.xong) .kdtr{gap:6px}
+  & main #kd #kdst:not(.xong) .kdtr .boiact{width:100%;gap:8px}
+  & main #kd #kdst:not(.xong) .kdtr .boiact button{flex:1 1 0;min-width:0;padding-inline:5px;font-size:14px}
+  & main #kd #kdpl{margin-block:4px}
+ }
+ html.glass-shell.tvReading[data-tool=tv] body main #tv:has(.tvsm) .tvTools{position:sticky;top:0;margin:0;background:var(--card)}
+ html.glass-shell.tvReading[data-tool=tv] body main #tv #tvout.tvsm .tvzb{top:54px;justify-content:center}
+ html.glass-shell[data-tool=out] body header.mast{padding:62px 0 6px}
+ html.glass-shell[data-tool=out] body header.mast .mrow{padding-top:5px}
+ html.glass-shell[data-tool=out] body main #tabs:has(#tsub:not([hidden])){margin-top:4px}
+ html.glass-shell[data-tool=out] body main #out.on>.aibtn{margin:0 0 4px!important}
+ html.glass-shell[data-tool=out] body main #out.on>.aibtn .explain{background:none;border:0;box-shadow:none}
+}
+@media(max-width:700px){
+ html.glass-shell[data-tool]:is([data-tool=hd],[data-tool=kd],[data-tool=nu]) body header.mast{min-height:0;padding:calc(50px + clamp(115px,35vw,185px)) 0 9px!important}
+ html.glass-shell[data-tool]:is([data-tool=hd],[data-tool=kd],[data-tool=nu]) body header.mast .serviceArt{height:clamp(126px,38vw,204px);width:100%;background-size:auto 200%;mask-image:linear-gradient(transparent,#000 18% 76%,transparent),linear-gradient(90deg,transparent 12%,#000 28% 72%,transparent 88%);mask-composite:intersect}
+ html.glass-shell[data-tool=nu][data-look] body header.mast .serviceArt .jewel{font-size:clamp(68px,19vw,98px)}
+ html.glass-shell[data-tool]:is([data-tool=hd],[data-tool=kd],[data-tool=nu]) body header.mast h1{font-size:clamp(28px,7.5vw,36px)!important}
+ html.glass-shell[data-tool=nu] body main #nu:not([hidden]){display:flex;flex-direction:column}
+ html.glass-shell[data-tool=nu] body main #nu #nuout{display:contents}
+ html.glass-shell[data-tool=nu] body main #nu #nuout>.mmo:first-child{order:-2;width:100%}
+ html.glass-shell[data-tool=nu] body main #nu>.uxRow{order:-3;width:100%;margin-bottom:6px}
+ html.glass-shell[data-tool=nu] body main #nu .nurow{flex-direction:column}
+ html.glass-shell[data-tool=hd] body main #hdout .graphReading svg{min-width:0}
+}
+@media(max-width:380px){
+ html.glass-shell[data-tool] body main :is(#tvf,#btf).gopt{padding-inline:8px;column-gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,1.48fr)}
+ html.glass-shell[data-tool] body main #tv #tvf button.aiLink{padding-inline:2px!important;font-size:13px!important}
+ html.glass-shell[data-tool] body main #bt .jadeTabs button{padding-inline:8px}
+}
+
+html.glass-shell[data-tool] body main :is(.explain,.zoomLens,.tinyTip,.jadeTabs button,.tvFocus,.tvOptions){min-height:44px!important}
+html.glass-shell[data-tool] body main :is(#tvf,#btf) :is(.yrs button,.yrs input,select){min-height:44px!important}
+html.glass-shell[data-tool] main .sectionLinks{width:100%}
+@media(max-width:700px){
+ html.glass-shell[data-tool=tv] body header.mast .mrow h1{font-size:clamp(22px,6.45vw,29px)!important;line-height:1.32}
+ html.glass-shell[data-tool=tv] body header.mast #fedit{left:calc(4% + clamp(124px,36vw,178px))!important;top:76px!important}
+ html.glass-shell[data-tool=tv] body main #tv .touchGuide .explain{max-width:none}
+ html.glass-shell[data-tool=tv] body main #tv .touchGuide{font-size:13px;gap:12px;line-height:1.4}
+ html.glass-shell[data-tool=tv] body main #tv .tvTools .focusRead{font-size:12px;padding:4px 9px}
+ html.glass-shell[data-tool=tv].tvReading body main #tv:has(.tvsm) .tvTools{margin-bottom:-54px;background:none;padding:0 4px}
+ html.glass-shell[data-tool=tv].tvReading body main #tv #tvout.tvsm .tvzb{top:0}
+ html.glass-shell[data-tool=tv].tvReading body main #tv #tvout.tvsm .tvzb button{padding-inline:6px}
+ html.glass-shell[data-tool=tv] body main #tv .tvTools .tvFocus{padding-inline:8px}
+ html.glass-shell[data-tool=hd] body main #hd .sectionLinks{margin:0 auto 4px}
+ html.glass-shell[data-tool=hd] body main #hd>.aibtn{margin:0 0 6px!important}
+ html.glass-shell[data-tool=hd] body main #hd .uxAdvanced{margin:0}
+ html.glass-shell[data-tool=kd] body main #kd #kdst:not(.xong) #kdmam{width:min(55vw,235px)}
+ html.glass-shell[data-tool=out] body main #tabs #tsub button{min-height:44px}
+}
+@media(max-width:350px){
+ html.glass-shell[data-tool=tv].tvReading body main #tv:has(.tvsm) .tvTools{margin-bottom:0;background:var(--card)}
+ html.glass-shell[data-tool=tv].tvReading body main #tv #tvout.tvsm .tvzb{top:54px}
+}
+
+html.glass-shell body #tabs .chartOptions{display:none}
+@media(max-width:700px) and (max-height:809px) and (orientation:portrait){
+ html.glass-shell.sky-page[data-tool=out][data-look] body main{
+  & #tabs:has(#tsub:not([hidden])){display:grid;grid-template-columns:1fr 1.2fr;gap:6px;background:none;border:0;margin:6px 0 8px}
+  & #tabs #tsub:not([hidden]){display:none!important}
+  & #tabs #tsub:not([hidden])~button:is(.allCharts,.chartOptions){
+   display:block!important;position:static;transform:none;min-width:0;width:100%;height:auto;
+   min-height:44px;padding:5px;border-radius:22px;font:550 13px/1.4 var(--sans);border:1px solid var(--qt-edge);color:var(--ink);background:var(--card)
+  }
+  & #tabs #tsub:not([hidden])~button.allCharts{background:var(--acc);color:var(--on-acc)}
+  &:has(#tabs:not(.chartExpanded) #tsub:not([hidden])) :is(#ast,.uxAstro,#out>.aibtn){display:none!important}
+ }
+}

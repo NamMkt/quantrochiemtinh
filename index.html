@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+// Private to this document. Shared only by the services in this live page.
+window.qtVisit=(()=>{
+ const items=new Map();
+ return Object.freeze({
+   getItem(key){return items.get(key)??null},
+   setItem(key,value){items.set(key,String(value))}
+ });
+})();
+if(window===window.top)window.addEventListener('pageshow',event=>{
+ if(event.persisted)location.reload();
+});
+
+if(/^#(la-so|transit|progressed|solar-return|synastry|composite|human-design|bat-tu|tu-vi|than-so-hoc|tarot|kinh-dich)$/.test(location.hash))document.documentElement.classList.add('direct-tool');
+</script>
+<style>.direct-tool body{min-height:100vh}.direct-tool #progress{font-family:system-ui,sans-serif}.direct-tool body>header,.direct-tool body>main{display:none!important}.direct-tool body::before,.direct-tool body::after{content:none!important}</style>
+<title>Quán Trọ Chiêm Tinh | Bản đồ sao, Tử Vi, Bát Tự và Tarot</title>
+<link rel="canonical" href="https://quantrochiemtinh.pages.dev/">
+<meta property="og:url" content="https://quantrochiemtinh.pages.dev/">
+<link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Lập bản đồ sao, lá số Tử Vi, Bát Tự và Human Design. Khám phá Thần số học, trải bài Tarot và gieo quẻ Kinh Dịch miễn phí bằng tiếng Việt.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quán Trọ Chiêm Tinh">
+<meta property="og:title" content="Quán Trọ Chiêm Tinh">
+<meta property="og:description" content="Lập bản đồ sao, lá số Tử Vi, Bát Tự và Human Design. Khám phá Thần số học, trải bài Tarot và gieo quẻ Kinh Dịch miễn phí bằng tiếng Việt.">
+<meta property="og:image" content="https://quantrochiemtinh.pages.dev/chia-se.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Bảy biểu tượng huyền học trên quỹ đạo ánh vàng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quán Trọ Chiêm Tinh">
+<meta name="twitter:description" content="Lập bản đồ sao, lá số Tử Vi, Bát Tự và Human Design. Khám phá Thần số học, trải bài Tarot và gieo quẻ Kinh Dịch miễn phí bằng tiếng Việt.">
+<meta name="twitter:image" content="https://quantrochiemtinh.pages.dev/chia-se.jpg">
+
+<script>
+// Start only the current scene's context and shader, in parallel with HTML and styles.
+(()=>{
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData||!HTMLCanvasElement.prototype.transferControlToOffscreen)return;
+ const route=location.hash.slice(1),boot=({'tu-vi':3,'kinh-dich':3,tarot:6,'human-design':6,'than-so-hoc':6,'bat-tu':6})[route]||2;
+ let renderer;
+ try{
+  const stage=document.createElement('canvas');
+  stage.width=stage.height=1;stage.className='model';
+  const canvas=stage.transferControlToOffscreen();
+  renderer=new Worker('motion/render.js?v=16');
+  const item=window.qtMotionStart={stage,renderer};
+  renderer.onerror=renderer.onmessage=()=>{if(window.qtMotionStart===item){renderer.terminate();delete window.qtMotionStart}};
+  const urls=route==='tarot'?['rws-back.webp','tarot/00.webp'].map(path=>new URL(path,document.baseURI).href):null;
+  renderer.postMessage({canvas,boot,urls},[canvas]);
+ }catch{renderer?.terminate();delete window.qtMotionStart}
+})();
+</script>
+<link rel="preload" as="font" href="montserrat.woff" type="font/woff" crossorigin>
+<link rel="stylesheet" href="inter/local.css">
+<link rel="stylesheet" href="motion/intro.css?v=8">
+<link rel="stylesheet" href="home.css?v=14">
+<link rel="stylesheet" href="toolbar.css?v=5">
+<link rel="stylesheet" href="finish.css?v=7">
+<link rel="stylesheet" href="font.css?v=p2" media="print" onload="this.media='all'">
+
+<link rel="stylesheet" href="refine.css?v=6"><link rel="stylesheet" href="orbit.css?v=2"><style>
+#workspace{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--paper);z-index:10}
+#workspace[aria-hidden=true]{visibility:hidden;pointer-events:none}
+body.in-tool{overflow:hidden}body.in-tool>main{visibility:hidden}
+#progress{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:12;padding:12px 20px;border-radius:12px;background:var(--ink);color:var(--paper);box-shadow:0 4px 18px #3213;width:max-content;max-width:92vw;font-size:14px}
+#progress a{text-decoration:underline}
+</style>
+<body class="home-view">
+<script>
+// Let the chart document start fetching before the landing page scripts run.
+if(document.documentElement.classList.contains('direct-tool')){
+ const tool=document.createElement('iframe');
+ tool.id='workspace';tool.dataset.tarotMode='fresh';
+ tool.inert=true;tool.setAttribute('aria-hidden','true');
+ tool.allow='clipboard-write; fullscreen';
+ tool.src='engine.html?v=p16'+location.hash;
+ document.body.append(tool);
+}
+</script>
+
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 15A9 9 0 0 1 9 3.5 9 9 0 1 0 20.5 15Z"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.6"/><path d="M3 22Q3 13 12 13T21 22Z"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path fill="currentColor" d="M3 10 12 2 21 10V22H15V14H9V22H3Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="yin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a5 5 0 0 1 0 10 5 5 0 0 0 0 10"/><circle cx="12" cy="7" r="1"/><circle cx="12" cy="17" r="1"/></symbol>
+<symbol id="cards" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="1"/><path d="M6 5 1 7l4 13m13-15 5 2-4 13M12 7l1 4 3 1-3 1-1 4-1-4-3-1 3-1Z"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M17 7l-3 7-7 3 3-7Z"/></symbol>
+</svg>
+<header>
+<a class="brand" href="./"><svg viewBox="0 0 32 44"><path d="M1 43V16a15 15 0 0 1 30 0v27Z"/><path fill="currentColor" stroke="none" d="M16 9Q17 22 26 22Q17 22 16 35Q15 22 6 22Q15 22 16 9"/></svg>Quán Trọ Chiêm Tinh</a>
+<nav aria-label="Điều hướng chính">
+<a href="./" aria-current="page"><svg><use href="#home"/></svg>Trang chủ</a>
+<a href="tool.html#la-so"><svg><use href="#sun"/></svg>Chiêm tinh</a>
+<a href="tool.html#tu-vi"><svg><use href="#yin"/></svg>Tử Vi</a>
+<a class="desktop" href="tool.html#bat-tu">Bát Tự</a>
+<a href="tool.html#tarot"><svg><use href="#cards"/></svg>Tarot</a>
+<a class="desktop" href="tool.html#than-so-hoc">Thần số học</a>
+<a class="desktop" href="tool.html#human-design">Human Design</a>
+<a class="desktop" href="tool.html#kinh-dich">Kinh Dịch</a>
+<button id="open" aria-haspopup="dialog"><svg><use href="#more"/></svg>Tất cả</button>
+</nav>
+<div class="icons"><button id="theme" aria-label="Giao diện tối"><svg><use href="#moon"/></svg></button><button type="button" class="cdnut" id="settings" aria-label="Cài đặt" title="Cài đặt" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></div>
+</header>
+<main>
+<section class="hero orbital"><div class="orbit-copy">
+<h1>Quán Trọ<br>Chiêm Tinh<span aria-hidden="true">✦</span></h1>
+<p>Bảy góc nhìn để hiểu mình và những lựa chọn phía trước.</p>
+<div class="actions"><a class="primary" href="tool.html?edit#la-so">Lập lá số của tôi</a><a href="tool.html#la-so">Xem lá số mẫu</a></div></div>
+<div class="orbit-stage"><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video></div>
+</section>
+<section class="explore" id="discover">
+<h2>Khám phá 7 bộ môn</h2>
+<div class="tiles">
+<a href="tool.html#la-so">Chiêm tinh<small>Tính cách và mối quan hệ</small></a>
+<a href="tool.html#tu-vi">Tử Vi<small>12 cung và vận hạn</small></a>
+<a href="tool.html#bat-tu">Bát Tự<small>Tứ trụ và ngũ hành</small></a>
+<a href="tool.html#tarot">Tarot<small>Trải bài theo câu hỏi</small></a>
+<a href="tool.html#than-so-hoc">Thần số học<small>Ngày sinh và tên gọi</small></a>
+<a href="tool.html#human-design">Human Design<small>Cách bạn ra quyết định</small></a>
+<a href="tool.html#kinh-dich">Kinh Dịch<small>Gieo quẻ cho một vấn đề</small></a>
+<a id="guide" href="quyen-rieng-tu.html" target="_blank" rel="noopener noreferrer">Chính sách quyền riêng tư<small>Quản lý dữ liệu phiên</small></a>
+</div></section>
+<footer><strong>Quán Trọ Chiêm Tinh</strong><small>Nội dung mang tính tham khảo.</small></footer>
+</main>
+
+<dialog aria-labelledby="title"><button class="close" aria-label="Đóng">×</button><h2 id="title">Tất cả bộ môn</h2>
+<a href="tool.html?edit#la-so">Thông tin sinh</a><a href="tool.html#la-so">Chiêm tinh</a><a href="tool.html#tu-vi">Tử Vi</a><a href="tool.html#bat-tu">Bát Tự</a><a href="tool.html#tarot">Tarot</a><a href="tool.html#kinh-dich">Kinh Dịch</a><a href="tool.html#than-so-hoc">Thần số học</a><a href="tool.html#human-design">Human Design</a>
+</dialog>
+<script>
+const menu=document.querySelector('dialog[aria-labelledby]'),theme=document.querySelector('#theme');
+document.querySelector('#open').onclick=()=>menu.showModal();
+menu.querySelector('button').onclick=()=>menu.close();
+menu.onclick=e=>{if(e.target===menu||e.target.closest('a'))menu.close()};
+function paint(dark){
+ document.body.classList.toggle('night',dark);
+ theme.setAttribute('aria-pressed',dark);
+ theme.querySelector('use').setAttribute('href',dark?'#sun':'#moon');
+}
+try{paint((window.qtVisit.getItem('test2-dark')??(matchMedia('(prefers-color-scheme: dark)').matches?'yes':'no'))==='yes')}catch{}
+theme.onclick=()=>{const dark=!document.body.classList.contains('night');paint(dark);try{window.qtVisit.setItem('test2-dark',dark?'yes':'no')}catch{}};
+</script>
+<div id="progress" hidden role="status"></div>
+<script src="refine.js?v=15"></script><script src="studio.js?v=p15"></script>
+
+<script src="motion/intro.js?v=20"></script>
+<script src="navigation.js?v=p17"></script><script src="orbit.js?v=5"></script>
+<script defer src="reveal.js?v=2"></script>
+</body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+

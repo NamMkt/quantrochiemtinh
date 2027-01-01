@@ -1,0 +1,92 @@
+html.glass-shell[data-tool=ta][data-look][data-series]{
+ --scene:url(venus.jpg);--bg:#f3e8e1;--paper:243,232,225;--ink:#45131e;--mut:#67333c;--acc:#77122b;--on-acc:#fffaf4;
+ --metal:#894419;--gold:#b47830;--line:#d9b6aa;--rule:#a06c5b;--card:#f9f2ec;--field:#f9f4ef;--tint:#f8dfda;--wash:#f9f4efeb;--veil:#f9f2ebed;
+ --glass:linear-gradient(140deg,#fffdf9ed,#f9e7e1d9);--active:linear-gradient(#8a1c35,#61061e);
+ --lens:inset 0 1px 2px #ffffff94,0 5px 14px #69241f1a;--edge:max(5vw,calc(50vw - 550px))
+}
+html.glass-shell[data-tool=ta][data-look=toi][data-series]{
+ --scene:url(luna.jpg);--bg:#19081c;--paper:25,8,28;--ink:#fff7ef;--mut:#edd6e8;--acc:#ffdc99;--on-acc:#290f21;
+ --metal:#ffda9b;--gold:#f9cc80;--line:#785375;--rule:#bc8aae;--card:#2a112c;--field:#371936;--tint:#50234b;--wash:#371632ed;--veil:#271026ef;
+ --glass:linear-gradient(155deg,#492345ed,#251028e8);--active:linear-gradient(#fff0c7,#edb961);
+ --lens:inset 0 1px 2px #ffdbfa69,0 6px 16px #0f00174a
+}
+html.glass-shell[data-tool=ta] body{
+ background:var(--bg);color:var(--ink);--pane:var(--card);--deep:var(--card);
+ & header.mast{padding:clamp(108px,9vw,155px) 0 52px;min-height:0;background:
+ linear-gradient(to top,var(--bg),transparent 15%),linear-gradient(90deg,var(--bg) 20%,rgba(var(--paper),.96) 35%,transparent 62%),
+ var(--scene) right 38% / 62% auto no-repeat}
+ & .mast h1{font:500 clamp(46px,5.6vw,86px)/1.14 Georgia,serif;letter-spacing:-.04em}
+ & .mast .section-intro:not(:empty){padding:10px var(--edge) 0;width:auto;font-size:clamp(15px,1.3vw,19px)}
+ & main{width:min(90%,1100px);padding-top:0}
+ & main #ta.card{position:relative;background:none;border:none;padding:0;box-shadow:none;backdrop-filter:none}
+ & #ta .ahead{position:absolute;right:7px;top:5px;margin:0;padding:0;border:0;z-index:1}
+ & #ta :is(#tah,.boiq label,#tasp small){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+ & #ta .boiq{display:block}
+ & #ta .boiq #taq{background:var(--glass);color:var(--ink);border:1px solid var(--line);box-shadow:var(--lens);padding:15px 60px 12px 20px;min-height:54px;line-height:24px;font-size:16px;border-radius:26px;field-sizing:content;max-height:154px;resize:none;display:block}
+ & #taq::placeholder{color:var(--mut);opacity:1}
+ & #ta #tasl{margin:18px 0 10px;color:var(--ink)}
+ & main #ta #tasp{display:flex;position:relative;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0;padding:3px 2px 10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+ & main #ta #tasp button{flex:1 0 114px;min-width:0;scroll-snap-align:center;align-items:center;justify-content:flex-start;background:var(--glass);color:var(--ink);padding:10px 3px;box-shadow:var(--lens);border:1px solid var(--line);--tm:var(--metal);--tv:transparent;--ts:var(--metal)}
+ & main #ta #tasp button:is(:hover,[aria-pressed=true]){border-color:var(--acc);background:var(--tint);box-shadow:inset 0 0 0 1px var(--acc)}
+ & #ta #tasp .taic{height:37px;margin:0}
+ & #ta #tasp button .taic g+g .tm{stroke:var(--card)}
+ & #ta #tasp .tat{flex-direction:column;gap:1px}
+ & #ta #tasp .tat b{font:650 14px/1.4 var(--sans);letter-spacing:-.03em}
+ & #ta #tasp button .tan{background:none;padding:0;font:500 12px var(--sans);color:var(--mut)}
+ & .spreadHint{text-align:center;color:var(--mut);font:500 14px/1.5 var(--sans)}
+ & #tast{margin-top:8px;background:none;border:0;box-shadow:none;padding:0}
+ & #tafan{background:none;max-width:960px;margin-inline:auto}
+ & #tafan:before,& #tamsg:empty{display:none}
+ & #tafan.nghi{height:clamp(163px,22vw,260px);overflow:visible}
+ & #tafan.nghi .tabo{inset:0;width:100%;height:100%;padding:0;border:0;background:none;animation:none;box-shadow:none}
+ & #tafan.nghi .tabo i.pearlBack{width:clamp(61px,10vw,116px);height:auto;aspect-ratio:3/5;inset:auto;top:6%;left:calc(50% + var(--offset)*40%);transform:translate(-50%,calc(var(--arc)*23%)) rotate(calc(var(--offset)*24deg));border:3px solid #fff9ef;box-shadow:0 3px 9px #40152666;pointer-events:none}
+ & #tafan.nghi .tabo:hover i.pearlBack{translate:0 -4px}
+ & main #ta .boiact{justify-content:center;margin:12px auto}
+ & main #ta .boiact button{border-radius:32px;min-height:46px;font-size:16px}
+ & main #ta .boiact button:not(.boi2){background:var(--active);color:var(--on-acc);box-shadow:var(--lens);min-width:174px}
+ & #tast .chk{justify-content:center;color:var(--mut)}
+ & #ta :is(.boisum,.orbs,.tard){background:var(--card);color:var(--ink);border-color:var(--line);border-radius:16px;padding:16px}
+ & :is(dialog,#lgd,.dh,#lgb,.aib,.aiact,.readerBody,.readerHead){background:var(--card)!important;color:var(--ink);border-color:var(--line)}
+ & dialog{border-radius:22px;max-width:min(94vw,620px)}
+ & dialog::backdrop{background:#19071b80;backdrop-filter:blur(7px)}
+}
+@media(max-width:930px){
+ html.glass-shell[data-tool=ta] body header.mast{padding:108px 0 34px;background-size:auto,auto,67% auto}
+ html.glass-shell[data-tool=ta] body .mast .section-intro:not(:empty){max-width:54%}
+}
+@media(max-width:680px){
+ html.glass-shell[data-tool=ta] body{
+ & header.mast{padding:calc(49vw + 44px) 0 20px;background:linear-gradient(to bottom,transparent 0,transparent 51%,var(--bg) 76%),var(--scene) center 20px/100% auto no-repeat}
+ & .mast h1{font-size:clamp(32px,9vw,44px)}
+ & .mast .section-intro:not(:empty){max-width:none;padding:5px 4% 0;font-size:14px}
+ & main{width:92%}
+ & main #ta #tasp{gap:8px;scrollbar-width:none}
+ & main #ta #tasp button{flex-basis:max(105px,29%);padding:8px 2px}
+ & #ta #tasp .tat b{font-size:13px}
+ & #ta #tasl{margin:12px 0 6px}
+ & #tafan.nghi .tabo i.pearlBack{left:calc(50% + var(--offset)*36%);top:11%;width:clamp(54px,16vw,81px);border-width:2px}
+ & #tafan.nghi{height:clamp(140px,39vw,190px)}
+ & #ta .boiq #taq{padding-left:13px}
+ & .spreadHint{font-size:13px}
+ }
+}
+@media(min-width:681px){
+ html.glass-shell[data-tool=ta] body header.mast{
+ background:linear-gradient(to top,var(--bg),transparent 13%),linear-gradient(90deg,var(--bg) 40%,transparent 61%),linear-gradient(0deg,var(--bg) 3%,transparent 27% 72%,var(--bg) 99%) right 34% / 62% 100% no-repeat,var(--scene) right 34% / 62% clamp(355px,39vw,535px) no-repeat;
+ padding-bottom:clamp(53px,6.1vw,105px)}
+}
+@media(min-width:980px){
+ html.glass-shell[data-tool=ta] body main #ta #tasp button{flex:1 1 0}
+ html.glass-shell[data-tool=ta] body main #ta #tasp b{font-size:clamp(12px,1.25vw,14px)}
+}
+html.glass-shell[data-tool=ta] body #ta .boiq #taq{padding-right:15px}
+html.glass-shell[data-tool=ta] body #tafan.nghi .tabo{max-width:none;max-height:none;transform:none;filter:none}
+@media(min-width:681px){
+ html.glass-shell[data-tool=ta] body header.mast{
+ background-size:auto,auto,62% 100%,62% clamp(320px,33vw,465px);
+ background-position:center,center,right center,right 4px;
+ padding-bottom:clamp(70px,7vw,110px)
+ }
+}
+
+html[data-tool=ta] body #tast #taLast{background:none;color:var(--mut);font:550 14px var(--sans);border:none;text-decoration:underline;text-underline-offset:4px;padding:12px;cursor:pointer}

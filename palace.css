@@ -1,0 +1,217 @@
+/* Tử Vi · Test 2 */
+html.glass-shell[data-tool=tv][data-look]{
+ --scene:url(phoenix.webp);--bg:#edded5;--paper:237,222,213;--card:#f9f3ed;--ink:#321e1c;--mut:#6c5049;
+ --tint:#f7e3d7;--acc:#932e26;--metal:#934126;--rule:#bb9072;--line:#dfc5ae;
+ --surface:#f9f4eef0;--glass:#f9f3eccc;--edge:max(5vw,calc(50vw - 640px));--gold:#b87830
+}
+html.glass-shell[data-tool=tv][data-look=toi]{
+ --scene:url(dragon.webp);--bg:#1c303e;--paper:28,48,62;--card:#192a32;--ink:#fff9ed;--mut:#d2dee0;
+ --tint:#2e4249;--acc:#ffda99;--metal:#f8d6a2;--rule:#978773;--line:#556369;
+ --surface:#12232cef;--glass:#152731d9;--veil:#203540cf;--rim:#e9d2a887;--gold:#edbc74;
+ --lens:inset 0 1px 3px #ffebc73d,inset 0 -3px 8px #9ecee01a,0 6px 22px #06131a36
+}
+html[data-tool=tv] body{
+ background:var(--bg);isolation:isolate;--pane:var(--card);--deep:var(--card);--mx:var(--tint)
+}
+html[data-tool=tv][data-look] body:before{
+ display:block!important;content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:1;
+ background:var(--scene) center top / 100% 100% no-repeat;filter:none;transform:none;height:100%;width:100%
+}
+html.glass-shell[data-tool=tv] body header.mast{background:none;padding:clamp(84px,7vw,112px) 0 0}
+html[data-tool=tv] body .mast .sinh{max-width:74%}
+html[data-tool=tv]:has(#tvpriv[aria-checked=true]) .birth-line{visibility:hidden}
+html[data-tool=tv] body main{width:90%;padding-top:22px}
+html[data-tool=tv] body main #tv.card{background:none;border:0;padding:0;backdrop-filter:none;box-shadow:none;overflow:visible}
+html[data-tool=tv] #tv>.ahead{display:none}
+html[data-tool=tv] body main #tv #tvf.gopt{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+ padding:14px 20px;gap:12px 16px;margin:0 0 18px;background:var(--glass);backdrop-filter:blur(18px);
+ border:1px solid var(--rim);box-shadow:var(--lens);border-radius:22px
+}
+html[data-tool=tv] body main #tvf button[data-ask]{margin:0}
+html[data-tool=tv] #tvout{border-radius:20px;background:var(--surface);box-shadow:var(--lens);padding-bottom:16px}
+html[data-tool=tv] #tvout>:not(.tvw){margin-inline:16px}
+html[data-tool=tv] #tvout .tvg{border-radius:18px;overflow:hidden;border-color:var(--rule);background:var(--rule)}
+html[data-tool=tv] #tvout .tvc,html[data-tool=tv] #tvout .tvcen{background:var(--card);color:var(--ink)}
+html[data-tool=tv] #tvout .tvc.menh{box-shadow:inset 0 0 0 2px var(--gold)}
+html[data-tool=tv] #tvout .tvc:is(.tvtp,.tvnh,.tvhai){background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+html[data-tool=tv] #tvout .tvc:is(:hover,:focus-visible,.on){background:var(--tint);box-shadow:inset 0 0 0 2px var(--acc)}
+html[data-tool=tv] #tvout .tvcen .tvbrand:has(.mlogo){display:none!important}
+html[data-tool=tv] #tvout .tvdom{color:var(--metal);letter-spacing:.04em}
+html[data-tool=tv] body :is(dialog,#lgd,.studio-menu,.tpop),
+html[data-tool=tv] body #lgd :is(.dh,#lgb,.aib,.aiact){
+ background:var(--card)!important;color:var(--ink);border-color:var(--line)
+}
+html[data-tool=tv] body dialog{border:1px solid var(--rule);border-radius:22px;box-shadow:0 20px 65px #100d0e47}
+html[data-tool=tv] body dialog::backdrop{background:#100e1166;backdrop-filter:blur(6px)}
+@media(max-height:790px) and (min-width:931px){
+ html[data-tool=tv][data-look] body:before{background-size:100% 880px}
+}
+@media(max-width:930px){
+ html[data-tool=tv][data-look] body:before{background:linear-gradient(90deg,rgba(var(--paper),.94),rgba(var(--paper),.7) 35%,transparent 65%),var(--scene) 65% top/auto max(100%,740px) no-repeat}
+ html.glass-shell[data-tool=tv] body header.mast{padding:70px 0 0}
+ html[data-tool=tv] body main{width:94%;padding:16px 0 calc(100px + env(safe-area-inset-bottom))}
+ html[data-tool=tv] body main #tv #tvf.gopt{padding:12px;gap:12px 8px;margin-bottom:14px}
+ html[data-tool=tv] body main #tv #tvf.gopt label:has(.yrs){width:auto}
+ html[data-tool=tv] #tvout .tvzb{padding:12px 0 0}
+}
+@media(max-width:600px){
+ html[data-tool=tv][data-look] body:before{background-size:auto,auto 610px;background-position:center,65% 42px;background-repeat:no-repeat;mask-image:linear-gradient(transparent 40px,black 78px,black 490px,transparent 652px)}
+ html[data-tool=tv] body .mast .sinh{max-width:88%}
+ html[data-tool=tv] body main #tv #tvf .swf{font-size:12px;gap:4px}
+ html[data-tool=tv] #tvout>:not(.tvw){margin-inline:10px}
+ html[data-tool=tv] body dialog{max-width:94vw;max-height:86dvh}
+}
+html.glass-shell[data-tool=tv][data-look=toi]{--field:#253942;--acc2:#e8be85}
+html[data-tool=tv] #tvout .tvm .vc{opacity:1;color:var(--mut)}
+html[data-tool=tv] body .mast .birth-line{flex:0 1 auto}
+html[data-tool=tv] body #tvf #tvnx{color:var(--ink);opacity:1}
+html[data-tool=tv] body #lgd{box-sizing:border-box;max-width:min(94%,580px);margin:auto}
+@media(min-width:931px){
+ html[data-tool=tv] body .mast .sinh{max-width:64%;padding-right:0}
+ html[data-tool=tv][data-look] body:before{background-size:100% max(860px,100%);background-position:center 18px;mask-image:linear-gradient(transparent 18px,black 62px)}
+}
+@media(max-width:930px){
+ html[data-tool=tv][data-look] body:before{background-size:auto,auto 700px;background-position:center,62% 33px;background-repeat:no-repeat;mask-image:linear-gradient(transparent 33px,black 70px,black 580px,transparent 730px)}
+ html[data-tool=tv] body .mast .sinh{max-width:64%;position:static}
+ html[data-tool=tv] body .mast .birth-line{max-width:100%;font-size:clamp(12px,3.4vw,15px)}
+ html.glass-shell[data-tool=tv] body .mast #fedit{position:absolute;left:calc(4% + clamp(156px,35vw,214px));top:82px}
+}
+@media(max-width:600px){
+ html[data-tool=tv] body main #tv #tvf.gopt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 6px}
+ html[data-tool=tv] body main #tv #tvf.gopt label{display:grid;grid-column:span 2;gap:6px;font-size:13px}
+ html[data-tool=tv] body main #tv #tvf.gopt label:has(.yrs){grid-column:span 4}
+ html[data-tool=tv] body main #tv #tvf.gopt .yrs{gap:4px}
+ html[data-tool=tv] body main #tv #tvf.gopt .yrs input{min-width:0;flex:1;padding:0}
+ html[data-tool=tv] body main #tv #tvf.gopt select{min-width:0;width:100%;padding:0 7px}
+ html[data-tool=tv] body main #tv #tvf .swf{grid-column:span 2;display:flex;flex-direction:column;justify-content:center}
+ html[data-tool=tv] body main #tv #tvf button[data-ask]{grid-column:1/-1}
+ html[data-tool=tv][data-look] body:before{background-position:center,60% 36px;background-size:auto,auto 570px;mask-image:linear-gradient(transparent 36px,black 68px,black 490px,transparent 605px)}
+}
+
+/* Shared reading surfaces */
+html.glass-shell[data-look][data-series][data-tool]{
+ --lens:inset 0 1px 0 #ffffff30,0 4px 16px #29160c0d;--active:var(--acc);
+ --rim:color-mix(in srgb,var(--metal) 29%,transparent);--art:.28;
+ --hair:color-mix(in srgb,var(--ink) 13%,transparent)
+}
+html.glass-shell[data-look] body .mast h1{font-size:clamp(30px,3.4vw,44px);font-weight:600;letter-spacing:-.035em}
+html.glass-shell[data-look] body .mast :is(.qtbrand,.birth-line){font-weight:550}
+html.glass-shell[data-look] body .studio-nav :is(a,button),html.sky-page body #tabs #tsub button{font-weight:500;min-height:36px}
+html.glass-shell[data-look] body .studio-nav .chosen,html.sky-page body #tabs #tsub button[aria-pressed=true]{background:var(--acc);color:var(--on-acc);box-shadow:none;border-color:transparent;font-weight:600}
+html.glass-shell body main :is(h2,h3){font-weight:600;letter-spacing:-.02em}
+html.glass-shell body main :is(.note,.tzbox,.hint,.tvcach li span),html.glass-shell body dialog{font-weight:400;line-height:1.65}
+html.glass-shell body :is(dialog,#lgd,#lgd .dh,#lgd #lgb,#lgd .aiact,.studio-menu,.tpop){background:var(--card)!important;color:var(--ink);border-color:var(--line)}
+html.glass-shell body dialog::backdrop{background:#0f0b104f;backdrop-filter:blur(5px)}
+html.sky-page body main .crystal{filter:none}
+html.sky-page body main .crystal:before{mask:none;background:radial-gradient(circle closest-side,var(--disc) 97%,var(--rim) 97.5%,transparent 98.1% 99%,var(--metal) 99.35%,transparent 100%)}
+html.sky-page body main #out .grid2>.stack>.card:first-child{box-shadow:none;background:var(--card);border-color:var(--hair);border-radius:18px}
+html.sky-page body main #out .grid2>.stack>.card:first-child h2{font-size:23px}
+html.sky-page body main #out .grid2 :is(td,th,button.pl){font-weight:500;border-color:var(--hair)}
+html.sky-page body main #out .grid2 td .vi2{font-weight:400;color:var(--mut);font-size:.9em}
+html.sky-page body main #out .grid2>.stack>.card:first-child td{padding-block:7px}
+html.sky-page body #out .big{gap:0;background:var(--glass);border-radius:16px;padding:10px 0}
+html.sky-page body #out .big .chip{box-shadow:none;background:none;padding:3px;border:0;border-radius:0}
+html.sky-page body #out .big .chip+.chip{border-left:1px solid var(--hair)}
+html.sky-page body #out .big .chip b{font-weight:600}
+html.sky-page body #tabs #tsub:not([hidden]){padding:3px;box-shadow:none;border-color:var(--hair)}
+html.sky-page #tsub.moreRight{--end:transparent}
+html.sky-page #tsub.moreLeft{--start:transparent}
+html.sky-page body #tabs #tsub{mask-image:linear-gradient(to right,var(--start,black),black 22px,black calc(100% - 22px),var(--end,black))}
+html.sky-page[data-look=sang] #wheel line[stroke-opacity]{stroke-opacity:.8}
+html[data-tool=tv] body main #tv #tvf.gopt{box-shadow:none;margin-bottom:10px;padding:10px 16px}
+html[data-tool=tv] #tvout .tvc:is(.tvnh,.tvhai,.menh){background:var(--card);box-shadow:none}
+html[data-tool=tv] #tvout .tvc.tvtp{background:color-mix(in srgb,#43a58b 14%,var(--card))}
+html[data-tool=tv] #tvout .tvc.opposite{background:var(--card);box-shadow:inset 0 0 0 2px #bf655c}
+html[data-tool=tv] #tvout .tvc:is(.tvnh,.tvhai) .tvt b:after{content:"";display:inline-block;width:.6em;height:.6em;margin-left:.32em;border-radius:50%;background:#2e9e6b}
+html[data-tool=tv] #tvout .tvc.tvhai .tvt b:after{background:#e0782a}
+html[data-tool=tv] #tvout .tvc.on{background:color-mix(in srgb,var(--gold) 9%,var(--card));box-shadow:inset 0 0 0 2px var(--gold)}
+html[data-tool=tv] #tvout .tvc .tvvc{opacity:1;color:var(--mut)}
+html[data-tool=tv] #tvout .tvleg:after{content:"Tam hợp · nền ngọc     Xung chiếu · viền đỏ";white-space:pre-wrap;display:block;color:var(--mut)}
+html[data-tool=tv] #tvout .tvcach{background:none;border:0;box-shadow:none;padding:16px 4px;border-top:1px solid var(--hair);border-radius:0}
+html[data-tool=tv] #tvout .tvcach ul>li:has(>i[aria-hidden]){display:block;border:0;background:none;box-shadow:none;padding:14px 0;border-bottom:1px solid var(--hair);border-radius:0}
+html[data-tool=tv] #tvout .tvcach li>i[aria-hidden]{display:none}
+html[data-tool=tv] #tvout .tvcach li .th b:before{content:"✧";color:var(--metal);margin-right:8px}
+html[data-tool=tv] #tvout .tvcach li>div>span,html[data-tool=tv] body #tvsel{font:400 16px/1.7 var(--sans);color:var(--ink)}
+html[data-tool=tv] #tvsel{scroll-margin-top:86px}
+html[data-tool=tv] #tvsel>span{display:block;margin-block:8px}
+html[data-tool=tv] .tvTools{display:flex;justify-content:flex-end;align-items:center;scroll-margin-top:84px;margin-bottom:8px}
+html[data-tool=tv] body :is(.tvFocus,.tvOptions,.readerClose,.readerMore){color:var(--ink);font:550 14px var(--sans);background:var(--card);border:1px solid var(--rim);border-radius:30px;min-height:38px;padding:0 14px;cursor:pointer}
+.tvOptions{display:none}
+html.tvReading[data-tool=tv] body :is(header.mast,#tv #tvf.gopt,#bio,#tabs){display:none!important}
+html.tvReading[data-tool=tv] body main{padding-top:0;width:98%;max-width:1600px}
+html.tvReading[data-tool=tv] .tvTools{position:sticky;top:0;z-index:100;scroll-margin:0;background:var(--card);padding:4px}
+html[data-tool=tv] body dialog.tvReader{width:min(94%,520px);padding:0;max-height:80dvh;overflow:auto;overscroll-behavior:contain}
+html:has(dialog.tvReader[open]){overflow:hidden}
+.tvReader .readerBody{padding:0 20px 20px}
+.tvReader .readerHead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;padding:12px 0;background:var(--card);z-index:1}
+.tvReader .readerHead h2{font:600 22px var(--sans);margin:0}
+.tvReader .palaceDetail :is(.tvcc,.tvt,.tvp,.tvf,.tvvc){font:500 16px/1.65 var(--sans)}
+.tvReader .palaceDetail .tvm{font:600 20px/1.5 var(--sans);margin:12px 0}
+.tvReader .palaceDetail .tvp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tvReader .tvp ul{padding:0;margin:0;list-style:none}
+.tvReader .relLine{margin:4px 0}
+.tvReader h3{font-size:17px;margin:16px 0 4px}
+.tvReader .readerMore{margin-top:16px;width:100%}
+@media(max-width:930px){
+ html.glass-shell[data-look] body .mast .studio-nav :is(button,a){min-height:48px}
+ html[data-tool=tv] body dialog.tvReader{margin:auto auto 0;width:100%;max-width:100%;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+ html[data-tool=tv] body main #tv #tvf.gopt{gap:8px;padding:10px}
+}
+@media(max-width:640px){
+ html[data-tool=tv] body main #tv #tvf.gopt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:8px 10px;gap:6px;margin:0 0 6px;border-radius:16px}
+ html[data-tool=tv] body main #tv #tvf.gopt label{grid-column:span 2;display:grid;gap:2px;font-size:12px}
+ html[data-tool=tv] body main #tv #tvf.gopt label:has(.yrs){grid-column:span 4}
+ html[data-tool=tv] body main #tv #tvf .tvOptions{display:block;grid-column:span 3;font-size:13px;min-height:36px}
+ html[data-tool=tv] body main #tv #tvf .tvOptions:after{content:" ＋"}
+ html[data-tool=tv] body main #tv #tvf.expanded .tvOptions:after{content:" −"}
+ html[data-tool=tv] body main #tv #tvf button[data-ask]{grid-column:span 3;grid-row:2;justify-self:end;width:100%;min-height:36px;font-size:12px;padding:3px}
+ html[data-tool=tv] body main #tv #tvf .tvOptions{grid-row:2}
+ html[data-tool=tv] body main #tv #tvf:not(.expanded) .swf{display:none}
+ html[data-tool=tv] body main #tv #tvf .swf{grid-column:span 2}
+ html[data-tool=tv] body main #tv #tvf.gopt :is(select,.yrs button,.yrs input){min-height:36px;height:36px}
+ html[data-tool=tv] body main{padding-top:9px}
+ html[data-tool=tv] .tvTools{margin:0 0 6px}
+ html[data-tool=tv]:not(.tvReading) #tv:has(.tvsm) .tvTools{height:46px;position:relative;z-index:1;pointer-events:none;padding-right:5px;margin-bottom:-46px}
+ html[data-tool=tv] body .tvTools .tvFocus{font-size:12px;padding:0 10px;pointer-events:auto}
+ html[data-tool=tv] #tvout.tvsm .tvzb{justify-content:flex-start;margin:0;padding:5px;height:46px;box-sizing:border-box}
+ html[data-tool=tv] #tvout.tvsm .tvzb button{font-size:12px;min-height:34px;padding:0 10px}
+ html[data-tool=tv] #tvout .tvw{touch-action:pan-x pan-y pinch-zoom}
+ html[data-tool=tv][data-look] body:before{background-size:auto,auto 470px;background-position:center,57% 48px;mask-image:linear-gradient(transparent 46px,black 72px,black 365px,transparent 518px)}
+ html[data-tool=tv] body .mast .birth-line{max-width:100%;text-shadow:0 0 6px var(--bg)}
+ html.sky-page body main #out .big{margin-bottom:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .tvReader[open]{animation:riseSheet .18s ease-out}
+ html.glass-shell .studio-nav button,html.glass-shell #tabs #tsub button{transition:background-color .18s,color .18s}
+ @keyframes riseSheet{from{transform:translateY(16px);opacity:.55}}
+}
+html[data-tool=tv] body .tvReader .palaceDetail .tvp li{font-size:16px;line-height:1.65}
+html[data-tool=tv] body .tvReader .palaceDetail :is(.tvds,.tvh,.tvthan){font-size:13px}
+html[data-tool=tv] body .tvReader .palaceDetail .tvt{justify-content:space-between}
+html[data-tool=tv] body .tvReader .palaceDetail .tvf{margin-top:10px}
+html[data-tool=tv] #tvout .tvleg{font-size:14px;line-height:1.6}
+html[data-tool=tv] .tvTools:before{content:"Chọn một cung để xem các cung liên quan";font-size:14px;color:var(--ink);margin-right:auto}
+html.tvReading[data-tool=tv] body main{width:94%}
+html[data-tool=tv] body .tvTools{background:var(--glass);padding:4px 8px 4px 16px;border-radius:22px}
+@media(max-width:930px){
+ html[data-tool=tv] .tvTools:before{content:"Chạm vào cung để đọc chi tiết"}
+ html[data-tool=tv] body .tvReader .readerClose{min-width:44px;min-height:44px;font-size:20px}
+}
+@media(max-width:680px){
+ html[data-tool=tv] .tvTools:before{display:none}
+ html[data-tool=tv] body #tv:has(.tvsm) .tvTools{height:46px;position:relative;z-index:1;pointer-events:none;padding:0 5px;margin:0 0 -46px;background:none}
+ html[data-tool=tv] body #tv .tvFocus{pointer-events:auto}
+ html[data-tool=tv] body #tvout.tvsm .tvzb{justify-content:flex-start;margin:0;padding:5px;height:46px;box-sizing:border-box}
+ html[data-tool=tv] body #tvout.tvsm .tvzb button{font-size:12px;min-height:34px;padding:0 10px}
+ html.tvReading[data-tool=tv] body #tv:has(.tvsm) .tvTools{position:sticky;top:0;z-index:5}
+ html.tvReading[data-tool=tv] #tvout .tvzb{position:sticky;top:0;z-index:4;background:var(--card)}
+ html[data-tool=tv] #tvout .tvleg:before{content:"Chạm vào từng cung để đọc chi tiết.";display:block;font-weight:600;color:var(--acc)}
+}
+@media(max-width:355px){
+ html[data-tool=tv] body #tvout.tvsm .tvzb button{padding-inline:6px}
+ html[data-tool=tv] body #tv .tvFocus{font-size:11px;padding-inline:6px}
+}
+@media(min-width:931px){
+ html.tvReading[data-tool=tv] body main{width:98%}
+}

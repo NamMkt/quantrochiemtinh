@@ -1,0 +1,34 @@
+body.home-view .hero.orbital{
+ --sky:#f4e2d6;--mist:#fff8e9;--letter:#361b18;--button:#761924;--face:#fff7e6;
+ display:grid;grid-template-columns:40% 60%;align-items:center;justify-items:start;
+ background:linear-gradient(0deg,var(--paper),transparent 11%),radial-gradient(ellipse at 74% 52%,var(--mist),transparent 67%),var(--sky);
+ padding:clamp(84px,6.3vw,108px) 2% 26px 5.8%;min-height:0;color:var(--letter);overflow:hidden
+}
+body.home-view.night .hero.orbital{--sky:#1a090f;--mist:#49202a;--letter:#fff0d9;--button:#ffda97;--face:#381c13}
+.orbital .orbit-copy{position:relative;z-index:1;min-width:0;padding:32px 0}
+body.home-view .hero.orbital h1{font-size:clamp(40px,5vw,86px);line-height:1.04;font-weight:690;color:inherit}
+body.home-view .hero.orbital p{color:inherit;font-size:clamp(15px,1.36vw,22px);max-width:35ch;line-height:1.5;margin:20px 0 24px}
+body.home-view .hero.orbital .actions{font-size:clamp(14px,1.2vw,18px);gap:clamp(12px,1.6vw,28px);flex-wrap:wrap}
+body.home-view .hero.orbital .actions a{background:none;color:inherit;padding:0;justify-content:center}
+body.home-view .hero.orbital .actions .primary{padding:13px 1.25em;background:var(--button);color:var(--face);font-weight:620}
+.orbit-stage{position:relative;width:100%;aspect-ratio:880/500;align-self:center}
+.orbit-stage video{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+
+
+
+
+
+@media(min-width:761px) and (max-width:1000px){
+ body.home-view .hero.orbital{grid-template-columns:44% 56%;padding-inline:4% 1%}
+ body.home-view .hero.orbital .actions{font-size:13px;gap:10px}
+}
+@media(max-width:760px){
+ body.home-view .hero.orbital{display:flex;flex-direction:column;align-items:center;justify-content:start;text-align:center;padding:68px 0 30px;background:linear-gradient(0deg,var(--paper),transparent 12%),radial-gradient(ellipse at 50% 34%,var(--mist),transparent 59%),var(--sky)}
+ .orbit-stage{order:-1;width:min(99%,460px,53svh);min-width:270px;aspect-ratio:1}
+ .orbital .orbit-copy{padding:4px 12px 0;width:100%}
+ body.home-view .hero.orbital h1{font-size:clamp(35px,10.8vw,58px)}
+ body.home-view .hero.orbital p{margin:14px auto 16px;max-width:32ch;font-size:clamp(14px,3.65vw,17px)}
+ body.home-view .hero.orbital .actions{flex-direction:column;gap:3px;align-items:center;font-size:15px}
+ body.home-view .hero.orbital .actions .primary{min-width:min(75%,310px)}
+
+}

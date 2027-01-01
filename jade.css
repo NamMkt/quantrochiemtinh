@@ -1,0 +1,131 @@
+/* Thanh Sơn / Huyền Thủy */
+html.glass-shell[data-tool=bt][data-look][data-series]{
+ --scene:url(crane.webp);--bg:#ecede5;--card:#f9f8f1;--field:#f6f7f1;--paper:236,237,229;
+ --ink:#102f24;--mut:#445f54;--acc:#225c43;--on-acc:#fffdf4;--metal:#85611e;--gold:#bd8a30;
+ --tint:#e2efe3;--line:#cddcd1;--rule:#98b5a4;--wash:#f9f9f8ae;--veil:#f9f7eddc;--glass:#f9f9efbc;
+ --tile:linear-gradient(142deg,#fffefaca,#daeadbd6);--master:#fff6d9;--edge:max(4vw,calc(50vw - 640px));
+ --earth:#267446;--fire:#ae3826;--air:#925221;--hd-violet:#785908;--water:#185f93
+}
+html.glass-shell[data-tool=bt][data-look=toi][data-series]{
+ --scene:url(fox.webp);--bg:#031e18;--card:#0a2d26;--field:#123a30;--paper:3,30,24;
+ --ink:#fff9e9;--mut:#c2d9cc;--acc:#f8d893;--on-acc:#182619;--metal:#efd194;--gold:#edc773;
+ --tint:#214937;--line:#36594c;--rule:#648572;--wash:#0a2d26ed;--veil:#092e26cc;--glass:#0a2d26c9;
+ --tile:linear-gradient(145deg,#154838,#06271f 73%,#0c362b);--master:#273c26;
+ --earth:#99e6a9;--fire:#ff907a;--air:#eab273;--hd-violet:#ffe098;--water:#88d6ff
+}
+html[data-tool=bt] body{--pane:var(--card);--deep:var(--card);--mx:var(--tint);background:var(--bg);color:var(--ink)}
+html.glass-shell[data-tool=bt] body header.mast{
+ padding:132px 0 48px;min-height:290px;background:
+ linear-gradient(to top,var(--bg),transparent 23%),linear-gradient(90deg,var(--bg) 3%,rgba(var(--paper),.94) 26%,transparent 61%),
+ var(--scene) right 44px / min(88vw,1000px) 590px no-repeat
+}
+html.glass-shell[data-tool=bt] body .mast .sinh{align-items:flex-start;flex-direction:column;gap:13px;max-width:57%;padding-right:0}
+html.glass-shell[data-tool=bt] body .mast .birth-line{flex:none;font-size:clamp(14px,1.24vw,18px)}
+html.glass-shell[data-tool=bt] body main{width:92%;max-width:1280px;padding-top:0}
+html.glass-shell[data-tool=bt] body main #bt.card{padding:0;background:none;box-shadow:none;backdrop-filter:none;border:none;min-width:0}
+html[data-tool=bt] #bt>.ahead{display:none}
+html[data-tool=bt] body main #bt #btf.gopt{
+ display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;background:var(--frost);box-shadow:var(--depth);
+ margin:0 0 24px;border-radius:18px;border:1px solid var(--glass-edge);padding:12px 18px
+}
+html[data-tool=bt] body main #bt #btf.gopt label{display:flex;align-items:center;font:500 14px/1.45 var(--sans);gap:10px;color:var(--ink);width:auto}
+html[data-tool=bt] body main #bt #btf :is(select,input,button){min-height:38px;font-size:14px;border-radius:12px}
+html[data-tool=bt] body main #bt #btf button[data-ask]{color:var(--acc);background:var(--card);border:1px solid var(--glass-edge);margin-left:auto;padding:0 15px;border-radius:30px}
+html[data-tool=bt] #bt .jadeHeading:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:23px}
+html[data-tool=bt] #bt .jadeHeading:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--gold),transparent);opacity:.55}
+html[data-tool=bt] #bt .jadeHeading h2{font-size:clamp(22px,2.25vw,32px);letter-spacing:-.03em;margin:0;border:none;padding:0}
+.jadeTabs{display:flex;order:1;padding:4px;border-radius:32px;border:1px solid var(--glass-edge);background:var(--glass);box-shadow:var(--depth)}
+html[data-tool=bt] #bt .jadeTabs button{padding:0 22px;border-radius:28px;color:var(--ink);font:550 15px var(--sans);min-height:38px;background:none;border:0;cursor:pointer}
+html[data-tool=bt] #bt .jadeTabs button[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}
+#bt:not(.jadeDetail) #btout>.btw,#bt.jadeDetail .jadePillars{display:none}
+#bt:not(.jadeDetail) .jadePillars:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.5vw,22px)}
+.jadeTile{position:relative;isolation:isolate;text-align:center;border-radius:22px;padding:20px 0 24px;background:var(--tile);border:1px solid var(--line);box-shadow:var(--depth)}
+.jadeTile:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:var(--scene) 41% 28%/460% auto no-repeat;opacity:.2;mask-image:linear-gradient(transparent 65%,black)}
+.jadeTile.master{border-color:var(--gold);background:linear-gradient(135deg,var(--master),var(--card));box-shadow:inset 0 0 0 1px var(--gold),0 4px 20px #cfa04318}
+html[data-tool=bt] body main #bt .jadeTile h3{font:600 clamp(14px,1.38vw,19px) var(--sans);margin:0 auto 10px}
+.jadeBadge{position:absolute;top:0;left:50%;transform:translate(-50%,-52%);font:600 13px var(--sans);white-space:nowrap;color:#432e0a;border-radius:24px;background:linear-gradient(#fff2c7,#ecc675);padding:4px 14px;border:1px solid #c4984a}
+.jadeStem{display:grid;justify-items:center;gap:3px;font:500 clamp(14px,1.55vw,22px)/1.3 var(--sans)}
+.jadeStem+.jadeStem{margin-top:14px}
+.jadeGlyph{font:600 clamp(34px,5.3vw,76px)/1.1 "KaiTi","STKaiti","Noto Serif CJK TC","Microsoft JhengHei",serif}
+html[data-tool=bt] #btout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+html[data-tool=bt] #btout>*{grid-column:1/-1;min-width:0;margin:0}
+html[data-tool=bt] #btout .btsum{display:contents}
+html[data-tool=bt] body main #btout :is(.btbox,.btsec){min-width:0;margin:0;color:var(--ink);background:var(--wash);padding:20px;border:1px solid var(--line);border-radius:18px;font:400 15px/1.65 var(--sans)}
+html[data-tool=bt] body main #btout .bthg .btbox{background:var(--card);padding:14px}
+html[data-tool=bt] #btout .bteh{order:-3}
+html[data-tool=bt] #btout .btsum+.btsec{order:-2;grid-column:auto}
+html[data-tool=bt] #btout .btsum>.btbox:last-child:nth-child(even){grid-column:1/-1}
+html[data-tool=bt] #btout .btw{order:-4;overflow-x:auto;border-radius:17px;border:1px solid var(--line);background:var(--card);scrollbar-width:thin;scrollbar-color:var(--rule) var(--card)}
+html[data-tool=bt] #btout .btt{border:0;border-spacing:0;border-collapse:separate;table-layout:fixed;min-width:780px;width:100%;background:var(--card)}
+html[data-tool=bt] #btout .btt :is(th,td){border:0;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:12px 8px;font:500 15px/1.5 var(--sans);vertical-align:middle;text-align:center}
+html[data-tool=bt] #btout .btt th{background:var(--line-soft);font-weight:600;color:var(--ink)}
+html[data-tool=bt] #btout .btt th:first-child{position:sticky;left:0;z-index:2;text-align:left;padding-left:16px;width:135px;background:var(--line-soft)}
+html[data-tool=bt] #btout .btt :is(.dm,thead th:nth-child(3)){background:var(--master);box-shadow:inset 1px 0 var(--gold),inset -1px 0 var(--gold)}
+html[data-tool=bt] #btout .btt thead th:nth-child(3){border-top:1px solid var(--gold)}
+html[data-tool=bt] #btout .btt tr:last-child td.dm{border-bottom:1px solid var(--gold)}
+html[data-tool=bt] #btout .btt .big{font:650 28px/1.22 var(--sans)}
+html[data-tool=bt] #btout .btt :is(.sub,small){font:400 13px/1.45 var(--sans);color:var(--mut)}
+html[data-tool=bt] #btout .btt li{font:500 15px/1.45 var(--sans)}
+html[data-tool=bt] #btout .btbar{font-size:15px}
+html[data-tool=bt] #btout .btbar i{border-radius:12px}
+html[data-tool=bt] body #btout .btdv{display:flex;overflow-x:auto;gap:8px;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+html[data-tool=bt] body #btout .btdv>*{flex:0 0 auto;min-width:86px;border-radius:14px;padding:12px 8px;background:var(--field)}
+html[data-tool=bt] body #lgd :is(.dh,#lgb,.aib,.aiact),html[data-tool=bt] body dialog{background:var(--card)!important;color:var(--ink);border-color:var(--line)}
+html[data-tool=bt] body dialog{max-width:min(94vw,580px);border-radius:20px}
+@media(max-width:930px){
+ html.glass-shell[data-tool=bt] body header.mast{background-size:auto,auto,95% 440px;padding:100px 0 26px;min-height:245px}
+ html.glass-shell[data-tool=bt] body .mast .sinh{flex-direction:row;align-items:center;gap:6px;max-width:56%}
+ html.glass-shell[data-tool=bt] body .mast .birth-line{font-size:14px}
+ html[data-tool=bt] body main #bt #btf.gopt{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;padding:12px}
+ html[data-tool=bt] body main #bt #btf.gopt label{display:grid;width:100%;min-width:0;gap:4px;font-size:13px}
+ html[data-tool=bt] body main #bt #btf.gopt .yrs{display:flex;gap:4px;align-items:center;width:100%}
+ html[data-tool=bt] body main #bt #btf.gopt .yrs input{min-width:0;flex:1;width:60px;padding:0}
+ html[data-tool=bt] body main #bt #btf button[data-ask]{grid-column:1/-1;width:100%}
+ html[data-tool=bt] #btout .btt th:first-child{width:105px;padding-left:10px}
+ html[data-tool=bt] #btout .btt{min-width:680px}
+ html[data-tool=bt] #btout .btt :is(td,th,li){font-size:14px}
+ html[data-tool=bt] #btout .btw:before{content:"Vuốt ngang để xem đủ bốn trụ";display:block;position:sticky;left:0;width:100%;text-align:center;padding:7px 0;font-size:13px;color:var(--mut)}
+ html[data-tool=bt] #btout{grid-template-columns:minmax(0,1fr);gap:14px}
+}
+@media(max-width:600px){
+ html.glass-shell[data-tool=bt] body header.mast{background:linear-gradient(to top,var(--bg) 0%,var(--bg) 28%,transparent 54%),var(--scene) center 53px/100% auto no-repeat;padding:clamp(157px,43vw,219px) 0 12px;min-height:0}
+ html.glass-shell[data-tool=bt] body .mast .sinh{max-width:100%;padding-right:4%;justify-content:space-between}
+ html.glass-shell[data-tool=bt] body .mast .birth-line{max-width:82%;font-size:13px}
+ html.glass-shell[data-tool=bt] body main{width:94%}
+ html[data-tool=bt] body main #bt #btf.gopt{padding:10px;gap:7px;margin-bottom:14px;align-items:end}
+ html[data-tool=bt] body main #bt #btf.gopt label{font-size:12px;line-height:1.35}
+ html[data-tool=bt] body main #bt #btf.gopt select{padding-inline:7px;min-width:0;width:100%}
+ html[data-tool=bt] body main #bt #btf.gopt button{min-height:38px}
+ html[data-tool=bt] #bt .jadeHeading:not([hidden]){gap:6px;margin:0 0 18px}
+ html[data-tool=bt] #bt .jadeTabs button{padding:0 11px;font-size:13px;min-height:34px}
+ html[data-tool=bt] #bt .jadeTile{border-radius:13px;padding:18px 0 14px}
+ .jadeBadge{font-size:10px;padding:3px 6px}
+ .jadeGlyph{font-size:clamp(29px,9vw,46px)}
+ html[data-tool=bt] body main #btout :is(.btbox,.btsec){padding:13px}
+ html[data-tool=bt] #btout .btbar{grid-template-columns:3em 1fr 7.6em;gap:5px;font-size:14px}
+}
+
+/* Daylight reading contrast */
+html.glass-shell[data-tool=bt][data-look=sang][data-series]{
+ --ink:#071f19;--mut:#29463d;--acc:#124e39;--metal:#674509;
+ --bg:#e4e9e1;--paper:228,233,225;--card:#f9f8f3;--wash:#f9f8f3;--glass:#f9f8f3;
+ --line:#adc2b5;--rule:#748e81;--hair:#c2d1c7;--line-soft:#e2eee6;--glass-edge:#a9bfb3;
+ --tile:linear-gradient(148deg,#fffefa,#e5f1e7);--master:#fff2cb;
+ --earth:#105d37;--fire:#9d2a1b;--air:#794014;--hd-violet:#63408d;--water:#094e81
+}
+html[data-tool=bt][data-look=sang] body {
+ & .mast :is(h1,.birth-line){color:var(--ink);opacity:1;text-shadow:0 1px 4px #fff}
+ & .mast .birth-line{font-weight:600}
+ & main #bt #btf.gopt{background:var(--card)}
+ & main #bt #btf.gopt label, & #bt .jadeStem, & #bt .jadeTabs button{font-weight:650}
+ & #bt .jadeStem{color:var(--ink);font-size:clamp(15px,1.55vw,22px)}
+ & #bt .jadeTile:before{opacity:.08}
+ & main #btout :is(.btbox,.btsec){font-weight:500;font-size:16px}
+ & #btout :is(.btbar,dt,.btt td,.btt li,.btdv button,.btdv div){font-weight:600}
+ & #btout :is(.btt .sub,.btt small,.btbar small,.btdv button,.btdv div), & #lgb :is(small,.note){font-size:14px;font-weight:550;opacity:1}
+ & #btout .btbar{grid-template-columns:3em 1fr 8em}
+ & #btout .btt th{color:var(--ink);font-weight:700}
+ & #btout .btch :is(.cha,.cht){font-weight:600;font-size:11px}
+ & #lgb :is(p,li,dt,dd,label){font-weight:500}
+}
+html[data-tool=bt][data-look=sang] #btout .btw.mmo>.mml{display:block;position:sticky;left:calc(50% - 42px);top:auto;width:84px;transform:none;margin:5px 0}

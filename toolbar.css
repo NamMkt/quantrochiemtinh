@@ -1,0 +1,66 @@
+/* Both documents share toolbar metrics. Reserve space for scrollbars on short pages. */
+html:has(>body.home-view:not(.in-tool)),html[data-tool]{scrollbar-gutter:stable}
+html body.home-view>header,html[data-tool][data-look] body .mast .mtop{
+ --bar-font:Inter,system-ui,sans-serif;
+ --bar-size:clamp(13px,1.14vw,18px);
+ --brand-size:clamp(17px,1.78vw,27px);
+ --bar-gutter:max(2.6vw,calc(50vw - 710px));
+ --bar-pad:clamp(14px,2.1vw,36px);
+ --bar-icon:40px;
+ box-sizing:border-box;left:var(--bar-gutter);right:var(--bar-gutter);padding-inline:var(--bar-pad);
+ display:flex;justify-content:space-between;align-items:center;gap:8px;
+ & :is(.brand,.qtbrand){font:700 var(--brand-size)/1.1 var(--bar-font)!important;letter-spacing:-.04em;gap:10px;flex:none}
+ & :is(.brand,.qtbrand) svg{width:28px;height:38px;stroke-width:1.5;stroke-linejoin:round}
+ & :is(.icons,.mtools){display:flex;gap:6px;align-items:center;margin:0;padding:0;flex:none}
+ & .look{padding:0;margin:0}
+ & :is(.icons,.mtools) button{width:var(--bar-icon)!important;min-width:var(--bar-icon)!important;height:40px;padding:0}
+ & nav>:is(a,button){box-sizing:border-box;font:500 var(--bar-size)/1.35 var(--bar-font);letter-spacing:0;white-space:nowrap;justify-content:center}
+ & nav>:is(.chosen,[aria-current]){font-weight:600}
+ @media(min-width:931px){
+  --brand-size:clamp(14px,1.23vw,18px);
+  --bar-size:clamp(12px,1.07vw,16px);
+  --bar-pad:clamp(12px,1.45vw,24px);
+  & :is(.brand,.qtbrand){width:calc(10.35em + 32px);gap:7px}
+  & :is(.brand,.qtbrand) svg{width:24px;height:34px}
+  & nav{display:grid;grid-template-columns:1.04fr 1.1fr .68fr .75fr .72fr 1.22fr 1.43fr 1fr;gap:0;flex:1;min-width:0;max-width:1040px}
+  & nav>:is(a,button){width:100%;min-width:0;padding:0 2px;min-height:36px;height:36px;border:1px solid transparent;border-radius:40px;font-weight:450;display:flex;align-items:center}
+  & nav>:is(.chosen,[aria-current]){font-weight:580;color:var(--on-acc,var(--selected));background:linear-gradient(155deg,#ffffff21,transparent 60%),var(--acc,var(--accent));box-shadow:inset 0 1px 1px #fff4,0 2px 5px #17090212}
+  & nav>:is(#open,.mobileMore){display:none}
+  & nav>:is(a,button):not(.chosen,[aria-current]):hover{background:color-mix(in srgb,var(--acc,var(--accent)) 9%,transparent);color:inherit}
+  & nav svg{display:none}
+ }
+ @media(min-width:931px) and (max-width:1090px){--bar-gutter:1.5vw;--bar-pad:12px}
+ @media(max-width:930px){
+  --bar-gutter:3vw;--bar-pad:12px;--bar-size:clamp(10px,2.6vw,13px);
+  & nav{position:fixed;inset:auto 3vw calc(10px + env(safe-area-inset-bottom));box-sizing:border-box;height:62px;padding:4px;gap:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center}
+  & nav>:is(a,button){width:100%;display:flex;flex-direction:column;padding:3px 0;min-width:0;border:1px solid transparent;border-radius:20px}
+  & nav>:is(.desktop,[data-section=bt]){display:none}
+  & nav svg{display:block;width:21px;height:21px}
+  & nav>:is(a,button){min-height:52px;gap:4px}
+ }
+ @media(max-width:700px){
+  --bar-pad:9px;--brand-size:clamp(14px,4.1vw,19px);--bar-icon:33px;gap:0;
+  & :is(.brand,.qtbrand){gap:5px}
+  & :is(.brand,.qtbrand) svg{width:21px}
+ }
+}
+html[data-tool][data-look] body .mast .mtop .look button[aria-pressed=false]{display:flex;align-items:center;justify-content:center;gap:0}
+@media(max-width:930px){
+ html.phone-tools[data-look] body header.mast{padding-top:64px}
+ html.phone-tools[data-look] body .mast .mtop{
+  position:fixed;top:10px;bottom:auto;min-height:0;height:50px;z-index:540;
+  background:var(--card);border-radius:80px;border:1px solid var(--line);box-shadow:0 5px 20px #3818080d;
+  & nav{background:var(--card);border-radius:26px;border:1px solid var(--line);box-shadow:0 5px 20px #38180818}
+  & nav .chosen{color:var(--on-acc);background:var(--acc);box-shadow:none}
+ }
+ html.phone-tools body main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ html.glass-shell[data-look].readingDown body .mast .mtop .studio-nav{bottom:-120px}
+}
+
+@media(min-width:931px){
+ html[data-tool]:not(.glass-shell)[data-look] body .mast .mtop{
+  top:12px;min-height:0;height:clamp(54px,4.55vw,68px);border-radius:80px;
+  background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(22px) saturate(128%);border:1px solid var(--line);box-shadow:0 5px 20px #3818080d;
+  & :is(.qtbrand,nav>:is(a,button):not(.chosen)){color:var(--ink)}
+ }
+}

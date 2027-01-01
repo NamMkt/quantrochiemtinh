@@ -1,0 +1,77 @@
+/* One reveal per content block. The default state always remains readable. */
+(()=>{
+ const root=document.querySelector('main')
+ if(!root||!window.IntersectionObserver||!Element.prototype.animate)return
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const home=document.body.classList.contains('home-view')
+ const selector=home?'.explore>h2,.tiles>a,main>footer':[
+  '#out>.stack>.card:not(#rd)','#out .grid2 .card','#rd>:is(.ahead,.note,.sec,details)',
+  ':is(#trout,#snout,#rout,#pout,#cout)>:is(.card,.grid2,.stack,.note,details,table)',
+  '#tvout>:is(.tvw,#tvsel,#tvcc,#tvvh,#tvdv,#tvnv,.tvphi)',
+  '#bt>.jadeHeading','#bt>.jadePillars','#btout>.btsec',
+  '#nuout>:is(.mmo,.nuh3,.nurs,.note,.nubd,.nuyw,#nuvh,.nudw,.nup)',
+  '#hdout>.quickHD','#hdout>.hdw>*',
+  '#tasl','#tasp','#tast','#taout .tard','#kdpl','#kdpp','#kdst','#kdout>*',
+  'main>section>.orbs','main>section>.boisafe',
+  '#gd>h2','#gd>p','#gd .gdlk>a','#gd .gdq>details'
+ ].join(',')
+ const seen=new WeakSet(),pending=new Set(),running=new Map()
+ function finish(node){running.get(node)?.cancel()}
+ reduced.addEventListener('change',()=>{if(reduced.matches)for(const a of running.values())a.cancel()})
+ root.addEventListener('focusin',e=>{for(const node of running.keys())if(node.contains(e.target))finish(node)})
+ const observer=new IntersectionObserver(entries=>{
+  let order=0
+  for(const entry of entries){
+   const el=entry.target
+   if(!entry.isIntersecting||!entry.boundingClientRect.height||!entry.boundingClientRect.width)continue
+   observer.unobserve(el);pending.delete(el)
+   if(reduced.matches||document.hidden||el.contains(document.activeElement)||entry.boundingClientRect.bottom<0)continue
+   const title=el.matches('h2,.nuh3,.jadeHeading,.ahead,.boih')
+   const group=el.matches('.tiles>a,.gdlk>a,.gdq>details,.tard')
+   const chart=el.matches('.tvw,.card,.hdc1,.hdc2,.jadePillars,.btsec,#tvvh,#nuvh')
+   const delay=title?0:group?Math.min(300,90+order++*52):100
+   const offset=chart?0:title?9:group?18:13
+   const frames=offset?[{opacity:0,translate:'0 '+offset+'px'},{opacity:1,translate:'0 0'}]:[{opacity:.08},{opacity:1}]
+   const a=el.animate(frames,{duration:chart?540:group?620:550,delay,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})
+   running.set(el,a)
+   a.onfinish=a.oncancel=()=>running.delete(el)
+  }
+ },{rootMargin:home?'0px':'0px 0px 64px 0px'})
+ function watch(el){
+  if(!seen.has(el)){seen.add(el);pending.add(el);observer.observe(el)}
+ }
+ function scan(node){
+  if(node.matches(selector))watch(node)
+  if(node.childElementCount)node.querySelectorAll(selector).forEach(watch)
+ }
+ function start(){
+  scan(root)
+  if(home)return
+  new MutationObserver(records=>{
+   let removed=false
+   const dirty=new Set()
+   for(const rec of records){
+    if(rec.target.namespaceURI!=='http://www.w3.org/1999/xhtml')continue
+    for(const n of rec.removedNodes)if(n.nodeType===1&&!n.isConnected)removed=true
+    for(const n of rec.addedNodes){
+     if(n.nodeType!==1||!n.isConnected||n.namespaceURI!=='http://www.w3.org/1999/xhtml')continue
+     if(n.matches('span,small,i,b,em,br,option,td,tr,th,li,path,use'))continue
+     dirty.add(n)
+    }
+   }
+   if(removed)for(const el of pending)if(!el.isConnected){
+    pending.delete(el);seen.delete(el);observer.unobserve(el)
+   }
+   for(const n of dirty){
+    let parent=n.parentElement
+    while(parent&&parent!==root&&!dirty.has(parent))parent=parent.parentElement
+    if(parent===root)scan(n)
+   }
+  }).observe(root,{childList:true,subtree:true})
+ }
+ const intro=home&&document.querySelector('#qt-intro')
+ if(intro?.open){
+  const wait=new MutationObserver(()=>{if(!intro.isConnected){wait.disconnect();start()}})
+  wait.observe(document.body,{childList:true})
+ }else start()
+})()
