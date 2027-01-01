@@ -1,0 +1,57 @@
+#qt-intro {
+  position:fixed; inset:0; width:100%; height:100%;
+  max-width:none; max-height:none; padding:0; margin:0;
+  border:0; border-radius:0; overflow:hidden; color:#ffebc9;
+  background:transparent;
+  font-family:Montserrat,system-ui,sans-serif;
+  touch-action:none; overscroll-behavior:contain;
+  transition:opacity .22s;
+}
+#qt-intro::backdrop {background:transparent;backdrop-filter:none}
+/* Composite the chart behind the opaque entrance before its fade starts. */
+body.in-tool:has(> #qt-intro[open]) #workspace {will-change:transform}
+#qt-intro .model {will-change:transform}
+#qt-intro::before {content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,var(--aura),#130d16 69%,#09060b)}
+#qt-intro.reveal {z-index:1000;pointer-events:none}
+#qt-intro.reveal::before,#qt-intro.reveal .field,#qt-intro.reveal p {animation:qt-reveal .42s ease both}
+@keyframes qt-reveal {to{opacity:0}}
+#qt-intro.reveal .model,#qt-intro.reveal video {
+  transform:translate(-50%,-50%) scale(.68);
+  transition:transform .65s ease-in-out;
+}
+#qt-intro.reveal button {visibility:hidden}
+#qt-intro.reveal.leaving {opacity:0;transition:opacity .22s}
+#qt-intro.reveal.leaving :is(.model,video) {transform:translate(-50%,-50%) scale(.48);transition:transform .23s ease-in}
+#qt-intro.leaving {opacity:0}
+#qt-intro .field {position:absolute; inset:0;width:100%;height:100%;animation:qt-field 5s ease-out both}
+@keyframes qt-field {from{transform:scale(1.12) rotate(-2deg);opacity:.55}to{transform:scale(1.04);opacity:1}}
+#qt-intro .model, #qt-intro video {
+  position:absolute; left:50%; top:48%; transform:translate(-50%,-50%);
+  width:min(100vw,78dvh,740px); aspect-ratio:1;
+  transition:transform .23s ease-in;
+}
+#qt-intro.leaving .model,#qt-intro.leaving video {transform:translate(-50%,-50%) scale(.48)} #qt-intro.leaving {pointer-events:none}
+#qt-intro video {
+  display:none;
+  mask-image:radial-gradient(closest-side,#000 87%,transparent 100%);
+  -webkit-mask-image:radial-gradient(closest-side,#000 87%,transparent 100%);
+}
+#qt-intro p {
+  position:absolute; width:100%; bottom:9%; margin:0; text-align:center;
+  text-transform:uppercase; font-size:clamp(12px,1.6vw,16px); letter-spacing:.21em;
+}
+#qt-intro button {
+  position:absolute; right:max(16px,env(safe-area-inset-right)); top:calc(14px + env(safe-area-inset-top));
+  padding:0 18px; min-height:44px; border-radius:24px; font:500 14px Montserrat,system-ui,sans-serif;
+  border:1px solid #f7d4a555; background:#28161bbc; color:inherit; cursor:pointer;
+}
+#qt-intro button:focus-visible {outline:2px solid #ffdb9c}
+@media(max-height:490px){#qt-intro p{bottom:4%}}
+
+#qt-intro:is([data-section="home"],[data-section="la-so"]).leaving {transition:opacity .31s ease-out}
+#qt-intro[data-section="home"].leaving .model {transform:translate(-50%,-50%) scale(.9);transition:transform .32s ease-out}
+#qt-intro[data-section="la-so"].reveal .model {transform:translate(-50%,-50%) scale(.78);transition:transform .88s cubic-bezier(.33,0,.26,1)}
+@media (prefers-reduced-motion:no-preference){
+ #qt-intro[data-section="la-so"][open]:not(.reveal) .model {animation:qt-arrive 1.35s cubic-bezier(.25,.55,.35,1)}
+ @keyframes qt-arrive {from{transform:translate(-50%,-50%) rotate(-18deg) scale(.77);opacity:.65}18%{opacity:1}to{transform:translate(-50%,-50%) rotate(0deg) scale(1)}}
+}
