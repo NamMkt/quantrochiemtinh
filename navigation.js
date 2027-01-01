@@ -140,7 +140,7 @@
 
   const limit=setTimeout(()=>{clearInterval(timer);fail()},30000);
   if(!frame.isConnected){
-   frame.src='engine.html?v=b4'+(hash()||'#la-so');
+   frame.src='engine.html?v=b6'+(hash()||'#la-so');
    document.body.append(frame);
   }else checkReady();
  }

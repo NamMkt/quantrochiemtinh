@@ -16,6 +16,24 @@
   '#gd>h2','#gd>p','#gd .gdlk>a','#gd .gdq>details'
  ].join(',')
  const seen=new WeakSet(),pending=new Set(),running=new Map()
+ // Once a section is edited, newly rendered results must appear immediately.
+ // Keep existing scroll reveals for blocks that have not been reached yet.
+ const edited=new WeakSet()
+ let editY=null
+
+ function editing(e){
+  const section=e.target.closest('main > section')
+  if(!section||section.matches("#ta,#kd"))return
+  editY=window.scrollY
+  edited.add(section)
+  for(const node of running.keys())finish(node)
+ }
+ if(!home){
+  for(const event of ['input','change','submit'])root.addEventListener(event,editing,true)
+  root.addEventListener('click',e=>{
+   if(e.target.closest('button,[role="button"],[data-btv],[data-bt-year],input,select'))editing(e)
+  },true)
+ }
  function finish(node){running.get(node)?.cancel()}
  reduced.addEventListener('change',()=>{if(reduced.matches)for(const a of running.values())a.cancel()})
  root.addEventListener('focusin',e=>{for(const node of running.keys())if(node.contains(e.target))finish(node)})
@@ -25,6 +43,7 @@
    const el=entry.target
    if(!entry.isIntersecting||!entry.boundingClientRect.height||!entry.boundingClientRect.width)continue
    observer.unobserve(el);pending.delete(el)
+   if(editY!==null&&Math.abs(window.scrollY-editY)<2)continue
    if(reduced.matches||document.hidden||el.contains(document.activeElement)||entry.boundingClientRect.bottom<0)continue
    const title=el.matches('h2,.nuh3,.jadeHeading,.ahead,.boih')
    const group=el.matches('.tiles>a,.gdlk>a,.gdq>details,.tard')
@@ -39,6 +58,7 @@
   }
  },{rootMargin:'140px 0px 220px 0px'})
  function watch(el){
+  if(!home&&edited.has(el.closest("main > section")))return
   if(!seen.has(el)){seen.add(el);pending.add(el);observer.observe(el)}
  }
  function scan(node){

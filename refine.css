@@ -179,8 +179,8 @@ html.glass-shell body #snf>label:has(:is(#sdate,#stime)){display:flex;flex-direc
  .qtPicker .qtFoot{margin-top:5px}
 }
 
-.tvClockHelp{display:none}
-html[data-tool=tv] #f .tvClockHelp{display:block;line-height:1.5;font-size:13px;color:var(--ink);font-weight:500;margin-top:6px}
+.tvClockHelp,.astroClockHelp{display:none}
+html.sky-page #f .astroClockHelp,html[data-tool=tv] #f .tvClockHelp{display:block;line-height:1.5;font-size:13px;color:var(--ink);font-weight:500;margin-top:6px}
 @media screen and (max-width:930px){
  html.glass-shell[data-tool][data-look] body header.mast{position:relative!important;z-index:510!important}
  html.glass-shell[data-tool][data-look] body header.mast .mtop nav.studio-nav{

@@ -123,7 +123,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);o
 [data-nhac]{display:none!important}</style><link data-tool-css rel="stylesheet" href="studio.css?v=p2">
 <link data-tool-css rel="stylesheet" href="liquid.css?v=p7">
 <link data-tool-css rel="stylesheet" href="palace.css?v=p6">
-<link data-tool-css rel="stylesheet" href="refine.css?v=b4">
+<link data-tool-css rel="stylesheet" href="refine.css?v=b5">
 <link data-tool-css rel="stylesheet" href="finish.css?v=b2">
 <link data-tool-css rel="stylesheet" href="font.css?v=p2">
 <link data-tool-css rel="stylesheet" href="reading.css?v=p2">
@@ -2097,7 +2097,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 <section class="card bio" id="bio" aria-label="Thông tin sinh">
 <form id="f" autocomplete="off">
   <label>Ngày sinh<input autocomplete="off" id="date" type="date" value="2000-01-01" required></label>
-  <label>Giờ sinh (địa phương)<input autocomplete="off" id="time" type="time" value="12:00" required><small class="tvClockHelp">Nhập giờ sinh theo đồng hồ 24 giờ (dương lịch). Hệ thống sẽ tự quy đổi sang giờ âm lịch tương ứng.</small></label>
+  <label>Giờ sinh (địa phương)<input autocomplete="off" id="time" type="time" value="12:00" required><small class="tvClockHelp">Nhập giờ sinh theo đồng hồ 24 giờ (dương lịch). Hệ thống sẽ tự quy đổi sang giờ âm lịch tương ứng.</small><small class="astroClockHelp">Nếu không nhớ giờ sinh, bạn có thể nhập tạm 12:00 trưa. Cung Mọc và các nhà có thể không chính xác.</small></label>
   <label>Giới tính<select id="sex"><option value="nu">Nữ</option><option value="nam">Nam</option></select></label>
   <div class="span2 place"><label for="city">Nơi sinh</label>
     <input id="city" type="text" autocomplete="off" spellcheck="false" placeholder="Gõ tên thành phố, ví dụ Huế, Paris" value="TP. Hồ Chí Minh, Việt Nam" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
@@ -2524,7 +2524,9 @@ function coveredEntrance(key){
 function wheel(res,opt){
   const svg=wheelSvg(res,opt),id=svg.id;
   if(id!=='gwheel'&&aspMode!=='all')svg.classList.add('asimple');
-  if(id==='gwheel'||wSeen.has(id)||(id==='wheel'&&coveredEntrance('la-so')))return svg;
+  if(id==='gwheel'||wSeen.has(id))return svg;
+  wSeen.add(id);
+  if(id==='wheel'&&coveredEntrance('la-so'))return svg;
   let i=0;
   [...svg.children].forEach(e=>{
     if(e.tagName==='circle'){e.setAttribute('pathLength',1);e.classList.add('wr');}
@@ -2532,7 +2534,7 @@ function wheel(res,opt){
     else{e.classList.add('wf');e.style.animationDelay=(200+12*i++)+'ms';}
   });
   svg.classList.add('draw');
-  svg.addEventListener('animationstart',()=>{if(id!=='wheel')wSeen.add(id);setTimeout(()=>svg.classList.remove('draw'),2700);},{once:true});
+  svg.addEventListener('animationstart',()=>{setTimeout(()=>svg.classList.remove('draw'),2700);},{once:true});
   return svg;
 }
 const mmDau=()=>'<svg class="mml" viewBox="0 0 428 234" aria-hidden="true"><use href="#mmlogo"/></svg>';
@@ -2709,7 +2711,7 @@ function domHTML(res){
 <p class="note fine">${T('Điểm cung: Mặt Trời, Mặt Trăng, Asc nặng nhất, rồi đến hành tinh cá nhân, MC và chủ tinh cung Mọc. Điểm hành tinh: vị thế (ở nhà, hưng vượng), nhà góc, góc chiếu chặt, chủ tinh cung Mọc. Chỉ để tham khảo.')}</p>`;
 }
 function render(res,meta){
-  wSeen.clear();
+  if(!cur)wSeen.clear();
   res.aspects=C.aspectsOf(res.pts,cfg);cur={res,meta};
 }
 function paintNatal(){
@@ -2848,7 +2850,7 @@ function drawAsp(){
   $('ahd').textContent=T`Góc chiếu (${asps.length})`;
   const ap=a=>a.applying===undefined?'':a.applying?'A':'S';
   const apT=a=>a.applying===undefined?'':a.applying?T(', đang tiến lại gần'):T(', đang tách ra');
-  setTimeout(()=>{const bb=$('abody');if(bb&&cur&&!bb.querySelector('.stlw'))bb.insertAdjacentHTML('afterbegin',stelHTML(cur.res));},0);
+
   if(view==='list'){
     const row=(a,i)=>`<div data-ai="${i}" tabindex="0" role="button"><span>${esc(idName[a.a])} ${a.asp.g} ${esc(idName[a.b])} <small class="${a.asp.k==='conj'?'cjr cjbold':a.asp.k==='sq'||a.asp.k==='opp'?'cjr':a.asp.k==='quinc'?'cjq':a.asp.k==='tri'||a.asp.k==='sext'?'cjb':''}" style="color:var(--mut)">${a.asp.vi}</small></span><span class="o">${dm(a.orb)}${ap(a)?`<span class="ap">${ap(a)}</span>`:''}</span></div>`;
     const tight=[],wide=[],quin=[];asps.forEach((a,i)=>(a.orb<=3?(a.asp.k==='quinc'?quin:tight):wide).push(row(a,i)));
@@ -2874,6 +2876,7 @@ function drawAsp(){
     h+=`<div class="legend">${used.map(s=>`<span><b style="color:${ASPCOL[s.k]}">${s.g}</b>${s.vi} ${s.ang}°${s.k==='quinc'?' (góc lệch pha)':''}</span>`).join('')}<span><b>A</b>${T('đang tiến lại gần (applying)')}</span><span><b>S</b>${T('đang tách ra (separating)')}</span></div>`;
     b.innerHTML=h;
   }
+  b.insertAdjacentHTML('afterbegin',stelHTML(res));
   if(drawLines)drawLines(asps);
   drawLG();
 }
@@ -3022,7 +3025,7 @@ function trSlide(old,box){
   const ease='cubic-bezier(.2,.8,.2,1)',mv=(e,ox,oy,nx,ny,dur)=>{if(!e||!isFinite(ox+oy+nx+ny))return;const dx=ox-nx,dy=oy-ny;if(Math.abs(dx)+Math.abs(dy)<.5)return;e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0,0)'}],{duration:dur,easing:ease});};
   box.querySelectorAll('svg.wh [data-tp]').forEach(t=>{const o=old[t.getAttribute('data-tp')],l=t.previousElementSibling,d=t.nextElementSibling;if(!o||!l||!d)return;
     mv(l,o[0],o[1],+l.getAttribute('x1'),+l.getAttribute('y1'),750);mv(t,o[2],o[3],+t.getAttribute('x'),+t.getAttribute('y'),750);mv(d,o[4],o[5],+d.getAttribute('x'),+d.getAttribute('y'),750);});
-  box.querySelectorAll('svg.wh > g:not([data-x]) > line').forEach(l=>{const op=+l.getAttribute('opacity')||1;l.animate([{opacity:0},{opacity:op}],{duration:500,delay:350,easing:'ease-out',fill:'backwards'});});
+
 }
 function trDraw(){
   const box=$('trout');if(!box||!trCur)return;
@@ -4273,7 +4276,7 @@ ${tvMode==='ct'?`<p class="tvhoa">${r.hoa.map(h=>`<span><b class="tvh${h.hoa==='
   if(inp.edge<=10&&!tvPriv)warn.push(T`Giờ sinh chỉ cách lúc đổi canh giờ khoảng ${Math.round(inp.edge)} phút. Nếu giờ ghi trên giấy lệch vài phút, giờ sinh có thể sang canh khác và lá số sẽ khác hẳn.`);
   out.innerHTML=`${warn.map(w=>`<p class="note warn">${w}</p>`).join('')}<div class="tvzb"><div class="seg" role="group" aria-label="${T('Cỡ lá số')}"><button type="button" data-tvz="1">${T('Toàn bộ')}</button><button type="button" data-tvz="0">${T('Phóng to')}</button></div></div><div class="tvw"><div class="tvg${tvMode==='don'?' tvdon':''}" role="group" aria-label="${T('Lá số Tử Vi 12 cung')}">${cells}${center}</div></div>${tvLegHtml}<p id="tvsel" class="tzbox" aria-live="polite">${T('Chạm vào một cung để xem tam phương tứ chính và cách cục của cung đó.')}</p><div class="tvcach" id="tvcc" aria-live="polite"></div><div id="tvvh"></div>${lu&&lu.tuoi>0&&TV.nguyetVan?(TV.daiVan?'<div class="tvcach" id="tvdv"></div>':'')+'<div class="tvcach" id="tvnv"></div>':''}${tvMode==='ct'?tvPhi(r,tvCur.phi):''}`;
   try{const key=[r.namTen,r.gio,r.menh,r.than,r.cells.map(c=>c.stars.length).join('.')].join('|');
-    if(key!==tvAnimKey){tvAnimKey=key;const g=out.querySelector('.tvg');
+    if(!tvAnimKey){tvAnimKey=key;const g=out.querySelector('.tvg');
       if(g&&!mReduce()&&!coveredEntrance('tu-vi')){for(let k=0;k<12;k++){const c=out.querySelector(`.tvc[data-tvb="${(r.menh+k)%12}"]`);if(c)c.style.setProperty('--i',k);}
         g.classList.add('tvanim');clearTimeout(tvAnimT);tvAnimT=setTimeout(()=>g.classList.remove('tvanim'),1900);}}}catch(err){}
   tvFitDo();
@@ -5719,6 +5722,6 @@ fix();
 })();
 </script>
 
-<script defer src="reveal.js?v=3"></script>
+<script defer src="reveal.js?v=b6"></script>
 </body>
 </html>
