@@ -170,6 +170,32 @@ function refine(w,d,$,make,menu){
   syncFields.push(sync);new w.MutationObserver(sync).observe(field,{attributes:true,attributeFilter:['disabled']})
  }
  const syncBirth=()=>syncFields.forEach(fn=>fn())
+ d.addEventListener('syn-birth-ready',syncBirth)
+ const avoidBar=el=>{
+  if(w.innerWidth>930||!el?.isConnected)return
+  const nav=$('nav.studio-nav')?.getBoundingClientRect()
+  const box=el.getBoundingClientRect()
+  if(nav&&nav.height&&nav.top<w.innerHeight&&box.bottom>nav.top-10&&box.top<w.innerHeight&&box.height<nav.top-90)
+   w.scrollBy({top:Math.ceil(box.bottom-nav.top+12),behavior:'instant'})
+ }
+ d.addEventListener('focusin',e=>{
+  if(e.target.matches('main :is(input,select,button,textarea)'))w.requestAnimationFrame(()=>avoidBar(e.target))
+ })
+ // Keep a partially covered submit button reachable once a downward swipe settles.
+ let settledY=w.scrollY
+ d.addEventListener('scrollend',()=>{
+  const down=w.scrollY>settledY
+  settledY=w.scrollY
+  if(!down||w.innerWidth>930||d.querySelector('dialog[open]'))return
+  const bar=$('nav.studio-nav')?.getBoundingClientRect()
+  if(!bar||!bar.height||bar.top>=w.innerHeight)return
+  for(const btn of d.querySelectorAll('#f button[type=submit],#snf .sgo')){
+   const box=btn.getBoundingClientRect()
+   if(box.top<bar.top&&box.bottom>bar.top){avoidBar(btn);break}
+  }
+ })
+ $('#fedit').addEventListener('click',()=>w.requestAnimationFrame(()=>avoidBar($('#f button[type=submit]'))))
+ 
  $('#fedit').addEventListener('click',syncBirth)
  $('#f').addEventListener('submit',syncBirth)
 

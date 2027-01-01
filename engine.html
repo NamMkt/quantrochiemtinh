@@ -123,8 +123,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);o
 [data-nhac]{display:none!important}</style><link data-tool-css rel="stylesheet" href="studio.css?v=p2">
 <link data-tool-css rel="stylesheet" href="liquid.css?v=p7">
 <link data-tool-css rel="stylesheet" href="palace.css?v=p6">
-<link data-tool-css rel="stylesheet" href="refine.css?v=b1">
-<link data-tool-css rel="stylesheet" href="finish.css?v=p2">
+<link data-tool-css rel="stylesheet" href="refine.css?v=b2">
+<link data-tool-css rel="stylesheet" href="finish.css?v=b2">
 <link data-tool-css rel="stylesheet" href="font.css?v=p2">
 <link data-tool-css rel="stylesheet" href="reading.css?v=p2">
 <link data-tool-css rel="stylesheet" href="pearl.css?v=p6">
@@ -2152,9 +2152,10 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     <label>Tên của bạn<input autocomplete="off" id="sna" type="text" maxlength="24" placeholder="A" spellcheck="false"></label>
     <p class="sfn">Ngày, giờ và nơi sinh của bạn lấy từ lá số ở thẻ Natal.</p>
     <p class="sfh">Thông tin người kia</p>
+    <p id="ssample" class="note sfn" style="margin:0" hidden>Đang dùng dữ liệu mẫu. Hãy kiểm tra ngày, giờ và nơi sinh của người thứ hai trước khi ghép lá số.</p>
     <label>Tên người kia<input autocomplete="off" id="snb" type="text" maxlength="24" placeholder="B" spellcheck="false"></label>
     <label>Ngày sinh<input id="sdate" type="date" required></label>
-    <label>Giờ sinh (địa phương)<input id="stime" type="time" required></label>
+    <label>Giờ sinh (24 giờ)<input id="stime" type="time" required></label>
     <label class="chk sunkc"><input id="sunk" type="checkbox">Không rõ giờ sinh</label>
     <div class="span2 place"><label for="scity">Nơi sinh</label>
       <input id="scity" type="text" autocomplete="off" spellcheck="false" placeholder="Gõ tên thành phố" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ssug">
@@ -2167,7 +2168,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
   </form>
   <div class="tzbox" aria-live="polite"><p id="sinfo"></p><p id="swhy" class="why" hidden></p>
   <button type="button" id="smanual" class="link">Nhập tay tọa độ và múi giờ</button>
-  <p id="ssample" class="note" style="margin:0" hidden>Người thứ hai đang là dữ liệu mẫu. Hãy nhập ngày, giờ và nơi sinh thật.</p></div>
+  </div>
   <div id="snout"></div>
   <details class="orbs" id="sorb">
     <summary>Orb (độ lệch cho phép) khi xem synastry</summary>
@@ -3148,7 +3149,7 @@ function sInfo(){
 }
 function synShow(){
   $('syn').hidden=false;
-  if(!synInit){synInit=true;sLoad();sCustom(sman);$('s_maj').value=sorb.maj;$('s_min').value=sorb.min;$('s_lum').value=sorb.lum;$('s_pt').value=sorb.pt;$('s_ang').value=sorb.ang;}
+  if(!synInit){synInit=true;sLoad();document.dispatchEvent(new Event('syn-birth-ready'));sCustom(sman);$('s_maj').value=sorb.maj;$('s_min').value=sorb.min;$('s_lum').value=sorb.lum;$('s_pt').value=sorb.pt;$('s_ang').value=sorb.ang;}
   if(document.activeElement!==sinp)sinp.value=P.label(splace);
   sInfo();synRun();
 }
@@ -4481,7 +4482,8 @@ function btSave(){try{const s={nx:$('btnx').value};BTK.forEach(k=>s[k]=$(k).valu
 // mặc định giới tính Nữ (áp một lần, sau đó nhớ lựa chọn của bạn)
 try{if(!window.qtVisit.getItem('bds-def-nu')){$('tvsex').value='nu';$('btsex').value='nu';window.qtVisit.setItem('bds-def-nu','1');tvSave();btSave();}}catch(err){}
 function btNamNay(){const y=new Date().getFullYear();try{const P=B.pillars(Date.now(),{off:25200,lon:105.8,solar:false,tyMidnight:false});return B.truNam(y).name===P.year.name?y:y-1;}catch(err){return y;}}
-function btNamXem(){const v=Math.round(+$('btnx').value);return v>=1900&&v<=2200?v:btNamNay();}
+function btCalendarYear(){return new Date(Date.now()+7*3600000).getUTCFullYear();}
+function btNamXem(){const v=Math.round(+$('btnx').value);return v>=1900&&v<=2200?v:btCalendarYear();}
 function btSex(){return $('btsex').value||$('tvsex').value||'';}
 function btShow(){$('bt').hidden=false;btSelV=null;btRun();}
 const BT_TEN={year:'Năm',month:'Tháng',day:'Ngày',hour:'Giờ'};
@@ -4569,7 +4571,7 @@ function btRun(){
   if(!B){out.innerHTML=`<p class="note warn">${T('Không tải được phần tính Bát Tự.')}</p>`;return;}
   if(!cur){out.innerHTML=`<p class="note warn">${T('Bạn bấm Lập lá số ở phần thông tin sinh trước nhé.')}</p>`;return;}
   if(!$('btsex').value&&$('tvsex').value)$('btsex').value=$('tvsex').value;
-  $('btnx').placeholder=String(btNamNay());
+  $('btnx').placeholder=String(btCalendarYear());
   const ms=cur.res.utc.getTime(),o={off:cur.meta.tzh*3600,lon:cur.meta.lon,solar:$('btbasis').value==='solar',tyMidnight:$('btty').value==='0'};
   let d;try{d=btData(ms,o,btSex());}catch(err){out.innerHTML=`<p class="note warn">${T('Chưa tính được lá số Bát Tự cho ngày giờ này.')}</p>`;return;}
   btCur={d,ms,o};
@@ -5319,11 +5321,33 @@ function nuPinHtml(D,M,Y,L,now){
 const NUPY={1:['Khởi đầu mới','Năm đặt mục tiêu và chủ động bắt đầu điều bạn muốn.'],2:['Kiên nhẫn, hợp tác','Năm chậm mà chắc, hợp để chăm sóc các mối quan hệ.'],3:['Sáng tạo, giao tiếp','Năm bày tỏ bản thân, kết nối và tìm niềm vui.'],4:['Xây nền','Năm làm việc chăm chỉ, sắp xếp lại và tích lũy.'],5:['Thay đổi','Năm nhiều biến động, đi lại và cơ hội mới.'],6:['Gia đình, trách nhiệm','Năm của tổ ấm, tình cảm và việc chăm sóc người thân.'],7:['Chiêm nghiệm','Năm hợp để nghỉ ngơi, học sâu và nhìn lại chính mình.'],8:['Thành quả','Năm công việc, tiền bạc và vị thế có dịp lên cao.'],9:['Khép lại','Năm kết thúc một chu kỳ chín năm, buông điều không còn hợp.']};
 let nuYear=new Date().getFullYear();
 const nuR1=n=>{while(n>9)n=String(n).split('').reduce((a,c)=>a+ +c,0);return n;};
-function nuYearHtml(D,M,Y){
+function nuYearHtml(D,M,Y,panel){
   const lo=Y,hi=Y+110;nuYear=Math.min(hi,Math.max(lo,nuYear));
   const py=yr=>nuR1(nuR1(D)+nuR1(M)+nuR1(yr)),n=py(nuYear),L=nuR1(nuSum(D)+nuSum(M)+nuSum(Y)),ps=nuPin(D,M,Y,L,nuYear),ci=ps.findIndex(p=>p.cur),pp=ps[ci];
   const chips=[-4,-3,-2,-1,0,1,2,3,4].map(k=>nuYear+k).filter(y=>y>=lo&&y<=hi).map(y=>`<button type="button" class="nuy${y===nuYear?' on':''}" data-nuy="${y}" aria-pressed="${y===nuYear}"><small>${y}</small><b>${py(y)}</b></button>`).join('');
+  if(panel){
+    // Keep the existing panel and controls mounted so rapid changes never replay scroll reveals.
+    const input=$('nuyin'),prev=input.previousElementSibling,next=input.nextElementSibling;
+    input.value=nuYear;
+    prev.dataset.nuy=nuYear-1;prev.disabled=nuYear<=lo;
+    next.dataset.nuy=nuYear+1;next.disabled=nuYear>=hi;
+    const card=panel.querySelector('.nuyc');
+    card.querySelector('small').textContent='Tuổi '+(nuYear-Y)+' · năm cá nhân';
+    card.querySelector('b').textContent=n;
+    card.querySelector('strong').textContent=NUPY[n][0];
+    card.querySelector('p').textContent=NUPY[n][1];
+    card.querySelector('.nuch small').textContent='Trong đỉnh cao '+(ci+1)+' (số '+pp.n+') · thử thách '+pp.c;
+    panel.querySelector('.nuys').innerHTML=chips;
+    return;
+  }
   return `<h3 class="nuh3">Năm cá nhân</h3><div class="nuyw"><div class="nuyc"><div class="nuyn"><button type="button" data-nuy="${nuYear-1}" class="yrb" aria-label="Năm trước"${nuYear<=lo?' disabled':''}>−</button><input id="nuyin" type="number" aria-label="Năm" min="${lo}" max="${hi}" value="${nuYear}" inputmode="numeric"><button type="button" data-nuy="${nuYear+1}" class="yrb" aria-label="Năm sau"${nuYear>=hi?' disabled':''}>+</button></div><small>Tuổi ${nuYear-Y} · năm cá nhân</small><b>${n}</b><strong>${NUPY[n][0]}</strong><p>${NUPY[n][1]}</p><div class="nuch"><small>Trong đỉnh cao ${ci+1} (số ${pp.n}) · thử thách ${pp.c}</small></div></div><div class="nuyl"><small>Chín năm quanh năm đang chọn</small><div class="nuys">${chips}</div></div></div>`;
+}
+function nuSelectYear(value){
+  const panel=$('nuout').querySelector('.nuyw');
+  if(!panel||!cur)return;
+  const d=new Date(cur.res.utc.getTime()+cur.meta.tzh*36e5);
+  nuYear=value;
+  nuYearHtml(d.getUTCDate(),d.getUTCMonth()+1,d.getUTCFullYear(),panel);
 }
 function nuShow(){$('nu').hidden=false;nuRun();}
 function nuRun(){
@@ -5410,8 +5434,8 @@ function nuAsk(){
   $('nuaiq').addEventListener('change',fill);fill();
 }
 $('nuname').addEventListener('input',nuRun);
-$('nuout').addEventListener('click',e=>{const b=e.target.closest('[data-nuy]');if(!b||b.disabled)return;nuYear=+b.dataset.nuy;nuRun();});
-$('nuout').addEventListener('change',e=>{if(e.target.id==='nuyin'){const v=Math.round(+e.target.value);if(v>0){nuYear=v;nuRun();}}});
+$('nuout').addEventListener('click',e=>{const b=e.target.closest('[data-nuy]');if(!b||b.disabled)return;nuSelectYear(+b.dataset.nuy);});
+$('nuout').addEventListener('change',e=>{if(e.target.id==='nuyin'){const v=Math.round(+e.target.value);if(v>0)nuSelectYear(v);else e.target.value=nuYear;}});
 
 // ===== Giới tính chung (đồng bộ sang Tử Vi và Bát Tự) =====
 (function(){const sx=$('sex');if(!sx)return;
@@ -5630,25 +5654,7 @@ else $('f').requestSubmit();
   w.append(mk(-1,'−','Lùi một năm'),i,mk(1,'+','Tiến một năm'));})();
 })();
 </script>
-<script>
-(function(){
-const per=h=>h<1?'đêm':h<11?'sáng':h<13?'trưa':h<18?'chiều':h<22?'tối':'đêm';
-function tl(el){
-  let s=el.nextElementSibling;
-  if(!s||!s.classList.contains('tper')){s=document.createElement('small');s.className='tper';s.setAttribute('aria-live','polite');el.insertAdjacentElement('afterend',s);}
-  const v=el.value;
-  if(!/^\d\d:\d\d$/.test(v)){if(s.textContent)s.textContent='';return;}
-  const h=+v.slice(0,2),m=v.slice(3),h12=h%12||12;
-  const t=(h===0?'0':h12)+' giờ '+(m!=='00'?+m+' ':'')+per(h);
-  const nextLabel=(h===0&&m==='00')?'0 giờ, nửa đêm':(h===12&&m==='00')?'12 giờ trưa':t;
-  if(s.textContent!==nextLabel)s.textContent=nextLabel;
-}
-function all(){document.querySelectorAll('input[type=time]').forEach(tl);}
-document.addEventListener('input',e=>{if(e.target&&e.target.type==='time')tl(e.target);},true);
-document.addEventListener('change',e=>{if(e.target&&e.target.type==='time')tl(e.target);},true);
-all();setInterval(()=>{if(!document.hidden&&!window.frameElement?.inert)all()},700);
-})();
-</script>
+
 <script>
 (function(){
 const R=/^(Asc|MC|IC|DC|ASC)$/;let t=0;
@@ -5713,6 +5719,6 @@ fix();
 })();
 </script>
 
-<script defer src="reveal.js?v=2"></script>
+<script defer src="reveal.js?v=3"></script>
 </body>
 </html>

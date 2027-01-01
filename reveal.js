@@ -29,14 +29,15 @@
    const title=el.matches('h2,.nuh3,.jadeHeading,.ahead,.boih')
    const group=el.matches('.tiles>a,.gdlk>a,.gdq>details,.tard')
    const chart=el.matches('.tvw,.card,.hdc1,.hdc2,.jadePillars,.btsec,#tvvh,#nuvh')
-   const delay=title?0:group?Math.min(300,90+order++*52):100
+   const visible=entry.boundingClientRect.top<innerHeight
+   const delay=visible||!group?0:Math.min(80,order++*20)
    const offset=chart?0:title?9:group?18:13
-   const frames=offset?[{opacity:0,translate:'0 '+offset+'px'},{opacity:1,translate:'0 0'}]:[{opacity:.08},{opacity:1}]
-   const a=el.animate(frames,{duration:chart?540:group?620:550,delay,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})
+   const frames=offset?[{opacity:visible?.78:.35,translate:'0 '+offset+'px'},{opacity:1,translate:'0 0'}]:[{opacity:visible?.82:.45},{opacity:1}]
+   const a=el.animate(frames,{duration:visible?190:chart?300:350,delay,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})
    running.set(el,a)
    a.onfinish=a.oncancel=()=>running.delete(el)
   }
- },{rootMargin:home?'0px':'0px 0px 64px 0px'})
+ },{rootMargin:'140px 0px 220px 0px'})
  function watch(el){
   if(!seen.has(el)){seen.add(el);pending.add(el);observer.observe(el)}
  }

@@ -162,3 +162,19 @@ html.glass-shell body .qtFoot button:last-child{background:var(--acc);color:var(
  html.glass-shell[data-tool][data-look] body main #bio #f>label:has(#time){grid-column:span 1!important}
 }
 html.glass-shell body button.qtBirth:disabled{opacity:.5;cursor:default}
+
+html.glass-shell body #snf #ssample:not([hidden]){display:block;grid-column:1/-1;color:var(--ink);padding:10px 12px;background:var(--tint);border-inline-start:3px solid var(--acc);border-radius:8px;font-size:14px;line-height:1.5}
+html.glass-shell body #snf>label:has(:is(#sdate,#stime)){display:flex;flex-direction:column;align-self:stretch;justify-content:space-between;gap:6px;min-width:0}
+@media(max-width:930px){
+ html.glass-shell{scroll-padding-block:74px calc(94px + env(safe-area-inset-bottom))}
+ html.glass-shell[data-tool] body main{padding-bottom:calc(108px + env(safe-area-inset-bottom))!important}
+ html.glass-shell body #snf .srow{scroll-margin-bottom:12px}
+}
+@media(max-height:400px){
+ html.glass-shell body dialog.qtPicker{padding:9px 16px;max-height:98dvh}
+ html body .qtPicker h2{font-size:16px;display:inline}
+ .qtPicker .qtPreview{display:inline;margin:0 0 0 10px;font-size:14px}
+ .qtPicker .qtDrums{margin-top:5px}
+ .qtPicker .qtUnit{margin-bottom:0}
+ .qtPicker .qtFoot{margin-top:5px}
+}
