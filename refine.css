@@ -260,3 +260,7 @@ html.glass-shell[data-look] body main #bio>.uxAdvanced summary{padding:11px 0}
  html.glass-shell[data-look] body main #bio #f{column-gap:9px}
  html.glass-shell[data-look] body main #bio #f>label:has(#sex){grid-column:1/-1}
 }
+html body .mast .qtbrand{font-size:clamp(15px,1.34vw,21px);gap:7px}
+html body .mast .qtbrand svg{width:22px;height:30px}
+@media(max-width:930px){html body .mast .qtbrand{font-size:clamp(12px,3.7vw,16px);gap:4px}html body .mast .qtbrand svg{width:17px;height:24px}}
+@media(hover:none),(pointer:coarse){html body .subjectHint{display:none!important}}

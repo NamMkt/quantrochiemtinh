@@ -11,6 +11,12 @@ const data=[
 ['kinh-dich','Kinh Dịch','Tĩnh tâm trước khi gieo quẻ, chiêm nghiệm lẽ biến đổi của sự việc.','Gieo quẻ ngay']]
 let current=0,steps=0,layer=0,revision=0;
 ["Dùng ngày, giờ và nơi sinh để xem Mặt Trời, Mặt Trăng, Cung Mọc, 12 nhà và các góc chiếu.","Nhập ngày, giờ sinh và giới tính để xem chính tinh, phụ tinh, liên hệ giữa 12 cung và các đại vận.","Từ ngày, giờ sinh và giới tính, xem bốn trụ, ngũ hành, thập thần và các giai đoạn đại vận.","Nghĩ về một câu hỏi, chọn kiểu trải rồi tự rút bài để khám phá ý nghĩa từng lá.","Dùng ngày sinh để xem số chủ đạo, biểu đồ ngày sinh và bốn đỉnh cao. Thêm họ tên để xem các chỉ số theo tên.","Nhập ngày, giờ và nơi sinh để xem loại hình, cách ra quyết định và 9 trung tâm trên BodyGraph.","Tập trung vào một vấn đề, gieo sáu hào rồi xem quẻ chủ, hào động và quẻ biến nếu có."].forEach((t,i)=>data[i][2]=t)
+const dock=[...document.querySelectorAll('header nav a[href*="#"]')]
+dock.forEach((a,i)=>{
+ a.setAttribute('aria-label',data[i][1])
+ a.classList.toggle('chosen7',!i)
+ a.style.setProperty('--art7','url(orbit7-'+(i?'thumb':'')+i+'.webp)')
+})
 const nodes=data.map(([,name],i)=>{
  const n=document.createElement('button'),angle=i*2*Math.PI/7
  n.className='node';n.type='button'
@@ -23,10 +29,11 @@ const nodes=data.map(([,name],i)=>{
 function select(i){
  if(i===current||!data[i])return
  steps+=(i-current+10)%7-3;current=i
+ dock.forEach((a,k)=>a.classList.toggle("chosen7",k===i))
  ring.style.transform='rotate('+(-steps*360/7)+'deg)'
  nodes.forEach((n,k)=>{n.style.transform='rotate('+(steps*360/7)+'deg)';n.setAttribute('aria-pressed',String(i===k))})
  const [slug,name,detail,cta]=data[i]
- q('small').textContent='0'+(i+1)+'　/　07';q('h1').textContent=name;q('p').textContent=detail
+ q('h1').textContent=name;q('p').textContent=detail
  q('.primary').textContent=cta;q('.primary').href='tool.html'+([3,6].includes(i)?'':'?edit')+'#'+slug
  q('.center7').href=q('.primary').href;q('.center7').ariaLabel='Mở '+name
  q('.sample').hidden=i!==0
