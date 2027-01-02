@@ -53,7 +53,9 @@ body:not(.night) #journey:after{opacity:.18}
 @media(min-width:761px) and (max-height:685px){#journey{padding:88px 5% 64px;min-height:max(100svh,calc(var(--size) + 260px))}}
 
 #journey .center7{position:relative;z-index:1;width:49%;border-radius:50%;display:block;transition:scale .25s}
-#journey .center7:hover,#journey .center7:focus-visible{scale:1.07;outline:1px solid var(--gold);outline-offset:6px}
+#journey .center7{outline:none!important;-webkit-tap-highlight-color:transparent}
+#journey .center7:hover,#journey .center7:focus-visible{scale:1.07}
+#journey .center7:focus-visible .focusArt{filter:drop-shadow(0 0 6px var(--gold))}
 #journey .center7 .focusArt{width:100%;display:block;aspect-ratio:1;object-fit:contain}
 #journey .privacy7{position:absolute;bottom:24px;right:4%;border:1px solid #be955c99;background:#fff6e9ba;border-radius:40px;padding:13px 20px;color:inherit;font-size:14px}
 .night #journey .privacy7{background:#130e20bc}
