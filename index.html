@@ -72,7 +72,7 @@ html.direct-tool {overflow:hidden;scrollbar-gutter:auto!important}
 <style>@font-face{font-family:Montserrat;font-style:normal;font-weight:100 900;font-display:swap;src:url('montserrat.woff') format('woff'),url('montserrat-variable.ttf') format('truetype')}
 </style>
 
-<link rel="stylesheet" href="refine.css?v=pop1"><link rel="stylesheet" href="orbit.css?v=2"><style>
+<link rel="stylesheet" href="refine.css?v=pop1"><link rel="stylesheet" href="orbit.css?v=q9"><style>
 #workspace{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--paper);z-index:10}
 #workspace[aria-hidden=true]{visibility:hidden;pointer-events:none}
 body.in-tool{overflow:hidden}body.in-tool>main{visibility:hidden}
@@ -104,7 +104,7 @@ if(document.documentElement.classList.contains('direct-tool')){
 <header>
 <a class="brand" href="./"><svg viewBox="0 0 32 44"><path d="M1 43V16a15 15 0 0 1 30 0v27Z"/><path fill="currentColor" stroke="none" d="M16 9Q17 22 26 22Q17 22 16 35Q15 22 6 22Q15 22 16 9"/></svg>Quán Trọ Chiêm Tinh</a>
 <nav aria-label="Điều hướng chính">
-<a href="./" aria-current="page"><svg><use href="#home"/></svg>Trang chủ</a>
+
 <a href="tool.html#la-so"><svg><use href="#sun"/></svg>Chiêm tinh</a>
 <a href="tool.html#tu-vi"><svg><use href="#yin"/></svg>Tử Vi</a>
 <a class="desktop" href="tool.html#bat-tu">Bát Tự</a>
@@ -117,25 +117,11 @@ if(document.documentElement.classList.contains('direct-tool')){
 <div class="icons"><button id="theme" aria-label="Giao diện tối"><svg><use href="#moon"/></svg></button><button type="button" class="cdnut" id="settings" aria-label="Cài đặt" title="Cài đặt" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></div>
 </header>
 <main>
-<section class="hero orbital"><div class="orbit-copy">
-<h1>Quán Trọ<br>Chiêm Tinh<span aria-hidden="true">✦</span></h1>
-<p>Bảy góc nhìn để hiểu mình và những lựa chọn phía trước.</p>
-<div class="actions"><a class="primary" href="tool.html?edit#la-so">Lập lá số của tôi</a><a href="tool.html#la-so">Xem lá số mẫu</a></div></div>
-<div class="orbit-stage"><video muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video></div>
-</section>
-<section class="explore" id="discover">
-<h2>Khám phá 7 bộ môn</h2>
-<div class="tiles">
-<a href="tool.html#la-so">Chiêm tinh<small>Tính cách và mối quan hệ</small></a>
-<a href="tool.html#tu-vi">Tử Vi<small>12 cung và vận hạn</small></a>
-<a href="tool.html#bat-tu">Bát Tự<small>Tứ trụ và ngũ hành</small></a>
-<a href="tool.html#tarot">Tarot<small>Trải bài theo câu hỏi</small></a>
-<a href="tool.html#than-so-hoc">Thần số học<small>Ngày sinh và tên gọi</small></a>
-<a href="tool.html#human-design">Human Design<small>Cách bạn ra quyết định</small></a>
-<a href="tool.html#kinh-dich">Kinh Dịch<small>Gieo quẻ cho một vấn đề</small></a>
-<a id="guide" href="quyen-rieng-tu.html" target="_blank" rel="noopener noreferrer">Chính sách quyền riêng tư<small>Quản lý dữ liệu phiên</small></a>
-</div></section>
-<details class="guideLinks"><summary>Hướng dẫn sử dụng 7 bộ môn</summary><nav aria-label="Hướng dẫn từng môn"><a href="/ban-do-sao">Chiêm tinh</a> <a href="/la-so-tu-vi">Tử Vi</a> <a href="/bat-tu-tu-tru">Bát Tự</a> <a href="/trai-bai-tarot">Tarot</a> <a href="/than-so-hoc">Thần số học</a> <a href="/human-design">Human Design</a> <a href="/gieo-que-kinh-dich">Kinh Dịch</a></nav></details><footer><strong>Quán Trọ Chiêm Tinh</strong><small>Nội dung mang tính tham khảo.</small></footer>
+<section class="hero orbital" id="journey" aria-label="Khám phá 7 bộ môn">
+<div class="sky"></div><div class="sky"></div>
+<div class="orbit-copy" aria-live="polite" aria-atomic="true"><small>01　/　07</small><h1>Chiêm tinh</h1><p>Dùng ngày, giờ và nơi sinh để xem Mặt Trời, Mặt Trăng, Cung Mọc, 12 nhà và các góc chiếu.</p><div class="actions"><a class="primary" href="tool.html?edit#la-so">Lập bản đồ sao</a><a class="sample" href="tool.html#la-so">Xem lá số mẫu</a></div></div>
+<div class="dial"><a class="center7" href="tool.html?edit#la-so" aria-label="Mở Chiêm tinh"><img class="focusArt" src="orbit7-0.webp" alt=""></a><div class="ring"></div></div>
+<a class="privacy7" href="quyen-rieng-tu.html">Chính sách quyền riêng tư ↗</a></section>
 </main>
 
 <dialog aria-labelledby="title"><button class="close" aria-label="Đóng">×</button><h2 id="title">Tất cả bộ môn</h2>
@@ -158,7 +144,7 @@ theme.onclick=()=>{const dark=!document.body.classList.contains('night');paint(d
 <script src="refine.js?v=b2"></script><script src="studio.js?v=b4"></script>
 
 <script src="motion/intro.js?v=20"></script>
-<script src="navigation.js?v=b6"></script><script src="orbit.js?v=5"></script>
+<script src="navigation.js?v=b6"></script><script src="orbit.js?v=q9"></script>
 <script defer src="reveal.js?v=pop1"></script>
 </body></html>
 
