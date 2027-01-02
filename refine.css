@@ -213,3 +213,50 @@ html:root:root:root body.home-view .hero.orbital{background:linear-gradient(0deg
 html:root:root:root.glass-shell body main :is(.card,.hdc2,.nuCard){background:linear-gradient(135deg,var(--qt-card),color-mix(in srgb,var(--qt-a) 53%,transparent))!important}
 html:root:root:root:is(.glass-shell[data-tool][data-look],:has(body.home-view)) body{background-attachment:fixed!important}
 body.home-view .orbit-stage video{mask-image:radial-gradient(ellipse closest-side,#000 79%,transparent 100%)!important}
+
+@keyframes qtBoxOpen{
+ from{opacity:0;scale:.89}
+ to{opacity:1;scale:1}
+}
+@keyframes qtShadeIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ html body dialog:is(#lgd,.uxDialog,.qtPicker,.tvReader,.studio-menu,[aria-labelledby="title"])[open]{
+  animation:qtBoxOpen 225ms cubic-bezier(.18,.82,.25,1) both!important;
+  transform-origin:center;
+ }
+ html body dialog:is(#lgd,.uxDialog,.qtPicker,.tvReader,.studio-menu,[aria-labelledby="title"])[open]::backdrop{
+  animation:qtShadeIn 190ms ease-out both;
+ }
+ html body dialog.qtLeaving[open]{pointer-events:none}
+ html body dialog.qtLeaving[open]::backdrop{animation:qtShadeIn 150ms ease-in reverse both!important}
+ html body .subjectHint:not(.shown),html body .tpop:not(.on){transform:scale(.92)}
+ html body .subjectHint{transition:opacity .16s,transform .2s,visibility 0s .2s}
+ html body .subjectHint.shown{transition-delay:0s}
+}
+@media(max-width:600px){html body dialog#lgd[open]{transform-origin:50% 100%}}
+@media(prefers-reduced-motion:reduce){html body dialog[open]:not(#qt-intro),html body dialog[open]:not(#qt-intro)::backdrop{animation:none!important}}
+
+/* Birth form: keep wheel controls at touch size and give guidance a full row. */
+html.glass-shell[data-look] body main #bio{
+ padding:clamp(12px,1.3vw,18px);
+}
+html.glass-shell[data-look] body main #bio #f{
+ gap:9px 12px;
+}
+html.glass-shell[data-look] body main #bio #f>small{
+ grid-column:1/-1;grid-row:2;margin:0;line-height:1.45;
+}
+html.glass-shell[data-look] body main #bio>:is(.uxAdvanced,.uxRow){
+ margin:2px 0 0;
+}
+html.glass-shell[data-look] body main #bio>.uxAdvanced summary{padding:11px 0}
+@media(min-width:931px){
+ html.glass-shell[data-look] body main #bio #f>button[type=submit]{grid-column:1/4;min-width:0;width:min(100%,180px)}
+ html.glass-shell[data-look] body main #bio #f>small{grid-column:4/-1;grid-row:auto;align-self:center;order:10}
+ html.glass-shell[data-look]:not(.napf,[data-tool=ta],[data-tool=kd]) body main #bio:not([hidden]):has(>#f:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+ html.glass-shell[data-look] body main #bio>:is(#f,.uxAdvanced[open]){grid-column:1/-1}
+}
+@media(max-width:930px){
+ html.glass-shell[data-look] body main #bio #f{column-gap:9px}
+ html.glass-shell[data-look] body main #bio #f>label:has(#sex){grid-column:1/-1}
+}

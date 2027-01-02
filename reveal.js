@@ -95,4 +95,46 @@
   const wait=new MutationObserver(()=>{if(!intro.isConnected){wait.disconnect();start()}})
   wait.observe(document.body,{childList:true})
  }else start()
-})()
+})();
+
+; // Animate only site dialogs, leaving the fullscreen intro and chart rendering alone.
+(() => {
+ const selector='dialog:is(#lgd,.uxDialog,.qtPicker,.tvReader,.studio-menu,[aria-labelledby="title"])';
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const bound=new WeakSet();
+ function bind(box){
+  if(!box.matches(selector)||bound.has(box))return;
+  bound.add(box);
+  const close=box.close.bind(box);
+  let pending=false;
+  box.close=function(...args){
+   if(pending)return;
+   if(!box.open||reduced.matches||document.hidden||!box.animate)return close(...args);
+   pending=true;
+   const current=getComputedStyle(box);
+   const from={opacity:current.opacity,scale:current.scale==='none'?'1':current.scale};
+   box.classList.add('qtLeaving');
+   const motion=box.animate([from,{opacity:0,scale:'.91'}],
+    {duration:150,easing:'cubic-bezier(.4,0,.8,.45)',fill:'forwards'});
+   function done(){
+    if(!pending)return;
+    pending=false;
+    clearTimeout(timer);
+    box.classList.remove('qtLeaving');
+    motion.cancel();
+    if(box.open)close(...args);
+   }
+   const timer=setTimeout(done,240);
+   motion.finished.then(done,done);
+  };
+  box.addEventListener('cancel',event=>{
+   if(event.cancelable&&!event.defaultPrevented&&!reduced.matches){
+    event.preventDefault();box.close();
+   }
+  });
+ }
+ document.querySelectorAll(selector).forEach(bind);
+ new MutationObserver(records=>{
+  for(const {target} of records)if(target instanceof HTMLDialogElement&&target.open)bind(target);
+ }).observe(document.documentElement,{attributes:true,attributeFilter:['open'],subtree:true});
+})();
